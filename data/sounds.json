@@ -1655,7 +1655,7 @@
     {
       "id": "gargano-s-militant-hifi",
       "name": "Gargano's Militant HiFi",
-      "photo": "",
+      "photo": "/img/d1f5f58edc96.webp",
       "city": "Capitanata",
       "region": "Puglia",
       "founded": null,
@@ -1935,16 +1935,16 @@
     {
       "id": "anandamide",
       "name": "Anandamide",
-      "photo": "",
-      "city": "Milano",
+      "photo": "/img/a97df3a93b81.webp",
+      "city": "Bresso",
       "region": "Lombardia",
-      "founded": null,
-      "story": "",
-      "story_en": "",
+      "founded": 2018,
+      "story": "Anandamide Soundsystem nasce a Bresso nel 2018 dall’incontro tra Nicolò e Marco, uniti dalla passione per la musica reggae e la cultura sound system.\n\nDal 2020 al 2024 la crew organizza Steppin into Bush con il proprio impianto, per diffondere la musica reggae e dare spazio ai valori che animano il progetto: unione, antirazzismo e giustizia sociale.\n\nLa selezione spazia dal roots e dal dub degli anni Settanta e Ottanta al dub britannico degli anni Novanta, fino allo steppa contemporaneo. Ai dischi si affiancano dubplate e produzioni originali realizzate con artisti italiani e internazionali.\n\nIl nome del sound richiama l’anandamide, una sostanza prodotta dall’organismo che partecipa alla regolazione dell’umore. Il suo nome deriva dal sanscrito ānanda, che significa «gioia» o «beatitudine interiore». Da qui il soprannome «molecola della felicità».",
+      "story_en": "Anandamide Soundsystem was born in Bresso in 2018 from the meeting of Nicolò and Marco, united by their passion for reggae music and sound system culture.\n\nFrom 2020 to 2024 the crew organised Steppin into Bush with its own system, to spread reggae music and give space to the values behind the project: unity, anti-racism and social justice.\n\nThe selection ranges from the roots and dub of the Seventies and Eighties to the UK dub of the Nineties, all the way to contemporary steppa. Alongside the records come dubplates and original productions made with Italian and international artists.\n\nThe name of the sound recalls anandamide, a substance produced by the body that helps regulate mood. Its name comes from the Sanskrit ānanda, meaning «joy» or «inner bliss». Hence its nickname, «the bliss molecule».",
       "instagram": "https://www.instagram.com/anandamidesoundsystem/",
       "facebook": "https://www.facebook.com/anandamidesoundsystem",
-      "lat": 45.4642,
-      "lon": 9.19
+      "lat": 45.5384,
+      "lon": 9.1884
     },
     {
       "id": "greenwood",
