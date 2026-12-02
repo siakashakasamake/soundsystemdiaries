@@ -1169,6 +1169,24 @@
       "desc_en": "Dubmenica at Grotta Rossa: Tiberias Towa Sound System, from Verona, in Rimini for the first time, with a warm up by Dogana Bass Crew. Before the session, \"Chatting about sound system\". From 4:30 pm to 11 pm, kitchen open from 8 pm and bar at popular prices.",
       "lat": 44.047,
       "lon": 12.556
+    },
+    {
+      "id": "ev261204rbn",
+      "title": "Roots Balera al Nassau",
+      "date": "2026-12-04",
+      "time": "",
+      "city": "Bologna",
+      "region": "Emilia-Romagna",
+      "venue": "Nassau",
+      "address": "Via de' Griffoni 5/2a, Bologna",
+      "lineup": "Roots Balera",
+      "entry": "",
+      "link": "",
+      "flyer": "/img/34c7e6f959b3.webp",
+      "desc_it": "Roots Balera al Nassau, in centro a Bologna: una serata di reggae, dancehall e dub.",
+      "desc_en": "Roots Balera at Nassau, in the centre of Bologna: a night of reggae, dancehall and dub.",
+      "lat": 44.4952,
+      "lon": 11.3458
     }
   ]
 }
