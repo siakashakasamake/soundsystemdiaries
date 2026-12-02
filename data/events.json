@@ -1151,6 +1151,24 @@
       "desc_en": "New Year's Gathering #2, a New Year's sound meeting at Da Giau with Jah Bafan (Natural Mystic), Froggy and USV. Surprise guests, info coming soon.",
       "lat": 45.0265,
       "lon": 7.6233
+    },
+    {
+      "id": "ev261213gnd",
+      "title": "Grotta 'n' Dub",
+      "date": "2026-12-13",
+      "time": "16:30",
+      "city": "Rimini",
+      "region": "Emilia-Romagna",
+      "venue": "Grotta Rossa",
+      "address": "Via della Lontra 40, Rimini",
+      "lineup": "Tiberias Towa Sound System · warm up Dogana Bass Crew",
+      "entry": "Ingresso gratuito e consapevole",
+      "link": "",
+      "flyer": "/img/bf099b80f85b.webp",
+      "desc_it": "Dubmenica alla Grotta Rossa: Tiberias Towa Sound System, da Verona per la prima volta a Rimini, con il warm up di Dogana Bass Crew. Prima della session \"Chatting about sound system\". Dalle 16:30 alle 23:00, cucina attiva dalle 20 e bar a prezzi popolari.",
+      "desc_en": "Dubmenica at Grotta Rossa: Tiberias Towa Sound System, from Verona, in Rimini for the first time, with a warm up by Dogana Bass Crew. Before the session, \"Chatting about sound system\". From 4:30 pm to 11 pm, kitchen open from 8 pm and bar at popular prices.",
+      "lat": 44.047,
+      "lon": 12.556
     }
   ]
 }
