@@ -2073,6 +2073,34 @@
       "lon": 15.0566,
       "photo_credit": "Mina Maya",
       "photo_credit_url": "https://www.instagram.com/mina_maya/"
+    },
+    {
+      "id": "sfinge",
+      "name": "Sfinge",
+      "photo": "",
+      "city": "Pisa",
+      "region": "Toscana",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/sfinge_soundsystem/",
+      "facebook": "",
+      "lat": 43.7228,
+      "lon": 10.4017
+    },
+    {
+      "id": "loud-and-proud",
+      "name": "Loud and Proud",
+      "photo": "",
+      "city": "Firenze",
+      "region": "Toscana",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/loud_n_proud_soundsystem/",
+      "facebook": "",
+      "lat": 43.7696,
+      "lon": 11.2558
     }
   ]
 }

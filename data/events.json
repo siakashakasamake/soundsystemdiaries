@@ -1187,6 +1187,24 @@
       "desc_en": "Roots Balera at Nassau, in the centre of Bologna: a night of reggae, dancehall and dub.",
       "lat": 44.4952,
       "lon": 11.3458
+    },
+    {
+      "id": "ev261207oz",
+      "title": "O' Zulù & Kinky Sound",
+      "date": "2026-12-07",
+      "time": "22:30",
+      "city": "San Giuliano Terme",
+      "region": "Toscana",
+      "venue": "Deposito Pontecorvo",
+      "address": "Via G. Carducci 13, Ghezzano – San Giuliano Terme (PI)",
+      "lineup": "O' Zulù (99 Posse) · Kinky Sound · Sfinge · DJ Fonx · powered by Sfinge Sound System",
+      "entry": "Riservato ai soci",
+      "link": "https://depositopontecorvo.com",
+      "flyer": "/img/508e5a1637db.webp",
+      "desc_it": "Lunedì 7 dicembre al Deposito Pontecorvo di Pisa: O' Zulù (99 Posse) & Kinky Sound, powered by Sfinge Sound System. Line-up: Sfinge e DJ Fonx, dalle 22:30 till late. Ingresso riservato ai soci.",
+      "desc_en": "Monday 7 December at Deposito Pontecorvo, Pisa: O' Zulù (99 Posse) & Kinky Sound, powered by Sfinge Sound System. Line-up: Sfinge and DJ Fonx, from 10:30 pm till late. Members only.",
+      "lat": 43.7235,
+      "lon": 10.43
     }
   ]
 }

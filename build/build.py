@@ -229,7 +229,7 @@ for x in sounds:
     write(f'sound/{x["id"]}/index.html', set_head(t, f'{x["name"]} — Sound System Diaries', desc, url, image))
     urls.append(url)
 for path, title, desc in (
-        ('aggiungi', 'Aggiungi il tuo sound — Sound System Diaries', "Fai parte di un sound system italiano? Manda foto, storia e contatti: lo aggiungiamo all'archivio di Sound System Diaries."),
+        ('aggiungi', 'Aggiungi il tuo sound — Sound System Diaries', "Fai parte di un sound system italiano? Manda foto, storia e contatti: lo aggiungiamo al diario di Sound System Diaries."),
         ('aggiungi/evento', 'Aggiungi il tuo evento — Sound System Diaries', 'Organizzi una serata sound system? Mandaci il flyer con data, luogo e sound: la pubblichiamo nel calendario di Sound System Diaries.')):
     write(f'{path}/index.html', set_head(t, title, desc, f'{BASE}/{path}/', BASE + '/og-image.jpg'))
     urls.append(f'{BASE}/{path}/')

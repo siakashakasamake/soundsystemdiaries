@@ -624,6 +624,7 @@
   .events-view-toggle .lang-switch button{padding:8px 20px;}
   .event-grid.is-hidden, #eventsMonthWrap.is-hidden{display:none;}
   .events-month-group{margin-bottom:40px;}
+  .events-week-tag{display:inline-block; margin-left:10px; padding:3px 8px; background:var(--red,#ab0a05); color:#f3e2b0; letter-spacing:.15em; font-size:.68rem; vertical-align:middle;}
   .events-month-label{font-family:var(--f-mono); font-size:.8rem; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid rgba(24,20,15,.2);}
   .events-submit-row{text-align:center; margin:36px 0 8px;}
   .modal-backdrop{position:fixed; inset:0; background:rgba(12,12,11,.65); z-index:95; display:none; align-items:center; justify-content:center; padding:20px;}
@@ -979,7 +980,7 @@
       <div class="container">
         <div class="teaser-head reveal">
           <div>
-            <span class="eyebrow" data-i18n="home.map.eyebrow">L'archivio</span>
+            <span class="eyebrow" data-i18n="home.map.eyebrow">Il diario</span>
             <h2 class="teaser-title" data-i18n="home.map.heading">La mappa dei sound system italiani</h2>
           </div>
           <a href="#sounds" class="btn"><span data-i18n="sounds.teaser.cta">Explore The Sounds</span> <span>→</span></a>
@@ -995,7 +996,7 @@
     <section class="teaser nsc-sec">
       <div class="container">
         <div class="teaser-head reveal">
-          <div><span class="eyebrow" data-i18n="ns.eyebrow">L’archivio cresce</span><h2 class="teaser-title" data-i18n="ns.title">Aggiunti di recente</h2></div>
+          <div><span class="eyebrow" data-i18n="ns.eyebrow">Il diario cresce</span><h2 class="teaser-title" data-i18n="ns.title">Aggiunti di recente</h2></div>
           <a href="#sounds" class="btn"><span data-i18n="ns.all">Scopri tutti</span> <span>→</span></a>
         </div>
         <div class="nsc-wrap">
@@ -1092,7 +1093,7 @@
       <div class="grow reveal">
         <div>
           <span class="eyebrow" data-i18n="grow.eyebrow">Cultura indipendente · costruita insieme</span>
-          <h2 data-i18n="grow.heading">Fai crescere l'archivio</h2>
+          <h2 data-i18n="grow.heading">Fai crescere il diario</h2>
           <p data-i18n="grow.body"></p>
         </div>
         <div class="grow-btns">
@@ -1278,7 +1279,8 @@
       </div>
       <div class="events-view-toggle reveal">
         <div class="lang-switch" id="eventsViewToggle">
-          <button type="button" data-view="list" class="active" data-i18n="events.view.list">LIST</button>
+          <button type="button" data-view="week" class="active" data-i18n="events.view.week">WEEK</button>
+          <button type="button" data-view="list" data-i18n="events.view.list">LIST</button>
           <button type="button" data-view="month" data-i18n="events.view.month">MONTH</button>
         </div>
       </div>
@@ -1286,7 +1288,8 @@
         <select id="eventsLocFilter" class="filter-select"><option value="" data-i18n="events.filter.allLocations">All locations</option></select>
         <select id="eventsMonthFilter" class="filter-select"><option value="" data-i18n="events.filter.allMonths">All months</option></select>
       </div>
-      <div class="event-grid evc-grid" id="eventsPageGrid">
+      <div id="eventsWeekWrap"></div>
+      <div class="event-grid evc-grid is-hidden" id="eventsPageGrid">
 <!--@EVENT_CARDS-->
         <div class="sound-more reveal d2">
           <span class="plus">+</span>
@@ -1648,7 +1651,7 @@
   // ===================== I18N (EN default · IT · ES) =====================
   var I18N = {
     en:{
-      'nav.home':'Home','home.map.eyebrow':'The Archive','home.map.heading':'The map of Italian sound systems','home.map.hint':'Tap a pin to discover the sound','nav.about':'About','nav.diaries':'Diaries','nav.events':'Events','nav.sounds':'Sounds','nav.people':'People','nav.contact':'Contact',
+      'nav.home':'Home','home.map.eyebrow':'The Diary','home.map.heading':'The map of Italian sound systems','home.map.hint':'Tap a pin to discover the sound','nav.about':'About','nav.diaries':'Diaries','nav.events':'Events','nav.sounds':'Sounds','nav.people':'People','nav.contact':'Contact',
       'hero.eyebrow':'A Sound System Culture Diary','hero.tag':'Music · People · Culture · Memories','hero.script':'A visual diary of Roots, Reggae, Dub and Sound System culture.','hero.cta.diaries':'Explore The Diary','hero.cta.propose':'Propose A Sound',
       'marquee.culture':'Culture',
       'about.teaser.eyebrow':"Who's behind this",'about.teaser.heading':"I'M SHAKA.",
@@ -1711,14 +1714,14 @@
       'filters.empty':'Nothing matches these filters.',
       'diaries.filter.search':'Search diaries…','diaries.filter.allYears':'All years','diaries.filter.allLocations':'All locations','diaries.filter.allSounds':'All sound systems',
       'diaries.detail.back':'All Diaries','diaries.detail.notfound':"This diary couldn't be found.",'diaries.detail.followIG':'Follow on Instagram','diaries.detail.share':'Share','diaries.detail.copied':'Link copied!','diaries.detail.related':'Related Diaries',
-      'events.view.list':'List','events.view.month':'Month','events.filter.allLocations':'All locations','events.filter.allMonths':'All months','events.archive.toggle':'Past events',
+      'events.view.list':'List','events.view.week':'Week','events.week.this':'This week','events.week.next':'Next week','events.view.month':'Month','events.filter.allLocations':'All locations','events.filter.allMonths':'All months','events.archive.toggle':'Past events',
       'events.submit.cta':'Submit an Event','events.submit.title':'Submit an Event','events.submit.note':"Every submission is reviewed by Siaka before it's added to the calendar — nothing is published automatically.",
       'events.submit.name':'Event name','events.submit.location':'Location','events.submit.date':'Date','events.submit.sounds':'Sound systems / lineup','events.submit.organizerEmail':'Your email','events.submit.link':'Official link (optional)','events.submit.desc':'Description','events.submit.submitBtn':'Send for review',
       'events.submit.success':'Thanks — your event has been sent for review.','events.submit.error':"Something went wrong — please try again or email us directly.",
       'people.filter.all':'All categories','role.selector':'Selector','role.producer':'Producer','role.singer':'Singer','role.mc':'MC','role.crew':'Sound System Crew','role.engineer':'Sound Engineer','role.organizer':'Organizer','role.photographer':'Photographer','role.other':'Other'
     },
     it:{
-      'nav.home':'Home','home.map.eyebrow':'L\'archivio','home.map.heading':'La mappa dei sound system italiani','home.map.hint':'Tocca un punto per scoprire il sound','nav.about':'Chi Sono','nav.diaries':'Diari','nav.events':'Eventi','nav.sounds':'Sound','nav.people':'Persone','nav.contact':'Contatti',
+      'nav.home':'Home','home.map.eyebrow':'Il diario','home.map.heading':'La mappa dei sound system italiani','home.map.hint':'Tocca un punto per scoprire il sound','nav.about':'Chi Sono','nav.diaries':'Diari','nav.events':'Eventi','nav.sounds':'Sound','nav.people':'Persone','nav.contact':'Contatti',
       'hero.eyebrow':'Un Diario Della Cultura Sound System','hero.tag':'Musica · Persone · Cultura · Ricordi','hero.script':'Un diario visivo di cultura Roots, Reggae, Dub e Sound System.','hero.cta.diaries':'Scopri Il Diario','hero.cta.propose':'Proponi Un Sound',
       'marquee.culture':'Cultura',
       'about.teaser.eyebrow':"Chi c'è dietro",'about.teaser.heading':'SONO SHAKA.',
@@ -1781,7 +1784,7 @@
       'filters.empty':'Nessun risultato con questi filtri.',
       'diaries.filter.search':'Cerca nei diari…','diaries.filter.allYears':'Tutti gli anni','diaries.filter.allLocations':'Tutte le località','diaries.filter.allSounds':'Tutti i sound system',
       'diaries.detail.back':'Tutti i Diari','diaries.detail.notfound':'Diario non trovato.','diaries.detail.followIG':'Segui su Instagram','diaries.detail.share':'Condividi','diaries.detail.copied':'Link copiato!','diaries.detail.related':'Diari Correlati',
-      'events.view.list':'Elenco','events.view.month':'Mese','events.filter.allLocations':'Tutte le località','events.filter.allMonths':'Tutti i mesi','events.archive.toggle':'Eventi passati',
+      'events.view.list':'Elenco','events.view.week':'Settimana','events.week.this':'Questa settimana','events.week.next':'Prossima settimana','events.view.month':'Mese','events.filter.allLocations':'Tutte le località','events.filter.allMonths':'Tutti i mesi','events.archive.toggle':'Eventi passati',
       'events.submit.cta':'Proponi un Evento','events.submit.title':'Proponi un Evento','events.submit.note':"Ogni proposta viene verificata da Siaka prima di essere aggiunta al calendario — nessun evento viene pubblicato automaticamente.",
       'events.submit.name':'Nome evento','events.submit.location':'Luogo','events.submit.date':'Data','events.submit.sounds':'Sound system / lineup','events.submit.organizerEmail':'La tua email','events.submit.link':'Link ufficiale (opzionale)','events.submit.desc':'Descrizione','events.submit.submitBtn':'Invia per la verifica',
       'events.submit.success':'Grazie — il tuo evento è stato inviato per la verifica.','events.submit.error':'Qualcosa è andato storto — riprova o scrivici direttamente.',
@@ -2024,8 +2027,8 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
 
 
   Object.assign(I18N.it, {'hero.v3.sub':"Il diario dei sound system italiani",'hero.v3.map':'Esplora la mappa','ev261114r.date':'14 NOV','ev261114r.location':"Rho (MI) — SOS Fornace",'ev261114r.name':"BACKABUSH MEETS ECHOTRONIX",'ev261114r.sounds':"Backabush · Echotronix · Lion Warriah · Ja Snoke",'ev261114r.desc':"Backabush meets Echotronix Sound System, con Lion Warriah e Ja Snoke. Dalle 22:00 alle 03:00.",'ev261114.date':'14 NOV','ev261114.location':"Bologna — Sottotetto Soundclub, Via Viadagola 16",'ev261114.name':"SOUND SYSTEM CONFERENCE — THREE THE HARD WAY",'ev261114.sounds':"Heavy Rootation · Dub Hunters · Peaceful Warriors",'ev261114.desc':"3 sounds, one yard: Heavy Rootation, Dub Hunters e Peaceful Warriors nella stessa sala. Ingresso 10€ con tessera 2026, dalle 23:00. Bus notturni 21b e N3.",'ev261205.date':'05 DIC','ev261205.location':"Presicce-Acquarica (LE) — Suoni Unione Kultura Arte",'ev261205.name':"DUBWISE ROOM — BLACK STAR LINE SOUND SYSTEM",'ev261205.sounds':"Black Star Line Sound System · Stephen I · Irie Youthman",'ev261205.desc':"Original Salento Dub Club: Black Star Line Sound System ft Stephen I, special guest Irie Youthman da Treviso. Ingresso riservato ai soci, tesseramento online. Gate open 22:00 till morning.",'ev261212.date':'12 DIC','ev261212.location':"Roma — CSOA Ex Snia, Via Prenestina 173",'ev261212.name':"SKANKIN' TREE PRESENTS HENRY SKENG",'ev261212.sounds':"Henry Skeng aka King Pharaoh · Skankin' Tree Sound System",'ev261212.desc':"Straight from Brixton, London: Henry Skeng aka King Pharaoh con Skankin' Tree Sound System. Ingresso 5€, dalle 20:00 alle 02:00.",
-    'latest.eyebrow':'Archivio','latest.heading':'Ultimi sound aggiunti','latest.cta':'Vedi tutti i sound',
-    'grow.eyebrow':'Cultura indipendente · costruita insieme','grow.heading':"Fai crescere l'archivio",
+    'latest.eyebrow':'Diario','latest.heading':'Ultimi sound aggiunti','latest.cta':'Vedi tutti i sound',
+    'grow.eyebrow':'Cultura indipendente · costruita insieme','grow.heading':"Fai crescere il diario",
     'grow.body':"Aggiungi il tuo sound, racconta la vostra storia o proponi una dance. Il diario dei sound system italiani lo costruiamo insieme.",
     'grow.sound':'Aggiungi il tuo sound','grow.event':'Proponi un evento','grow.contact':'Scrivici',
     'sd.chip':'Sound System','sd.founded':'Fondato nel','sd.region':'Regione','sd.city':'Città','sd.story':'La storia',
@@ -2036,8 +2039,8 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     'map.toevents':'Vai agli eventi','search.ph':'Cerca un sound o una città…','search.none':'Nessun sound trovato','search.allRegions':'Tutte le regioni'
   });
   Object.assign(I18N.en, {'hero.v3.sub':'The diary of Italian sound systems','hero.v3.map':'Explore the map','ev261114r.date':'14 NOV','ev261114r.location':"Rho (MI) — SOS Fornace",'ev261114r.name':"BACKABUSH MEETS ECHOTRONIX",'ev261114r.sounds':"Backabush · Echotronix · Lion Warriah · Ja Snoke",'ev261114r.desc':"Backabush meets Echotronix Sound System, with Lion Warriah and Ja Snoke. From 10pm to 3am.",'ev261114.date':'14 NOV','ev261114.location':"Bologna — Sottotetto Soundclub, Via Viadagola 16",'ev261114.name':"SOUND SYSTEM CONFERENCE — THREE THE HARD WAY",'ev261114.sounds':"Heavy Rootation · Dub Hunters · Peaceful Warriors",'ev261114.desc':"3 sounds, one yard: Heavy Rootation, Dub Hunters and Peaceful Warriors in the same room. Entry €10 with 2026 membership card, from 11pm. Night buses 21b and N3.",'ev261205.date':'05 DEC','ev261205.location':"Presicce-Acquarica (LE) — Suoni Unione Kultura Arte",'ev261205.name':"DUBWISE ROOM — BLACK STAR LINE SOUND SYSTEM",'ev261205.sounds':"Black Star Line Sound System · Stephen I · Irie Youthman",'ev261205.desc':"Original Salento Dub Club: Black Star Line Sound System ft Stephen I, special guest Irie Youthman from Treviso. Members only, online membership. Gate open 10pm till morning.",'ev261212.date':'12 DEC','ev261212.location':"Roma — CSOA Ex Snia, Via Prenestina 173",'ev261212.name':"SKANKIN' TREE PRESENTS HENRY SKENG",'ev261212.sounds':"Henry Skeng aka King Pharaoh · Skankin' Tree Sound System",'ev261212.desc':"Straight from Brixton, London: Henry Skeng aka King Pharaoh with Skankin' Tree Sound System. Entry €5, 8pm to 2am.",
-    'latest.eyebrow':'Archive','latest.heading':'Recently added sounds','latest.cta':'See all sounds',
-    'grow.eyebrow':'Independent culture · built together','grow.heading':'Grow the archive',
+    'latest.eyebrow':'Diary','latest.heading':'Recently added sounds','latest.cta':'See all sounds',
+    'grow.eyebrow':'Independent culture · built together','grow.heading':'Grow the diary',
     'grow.body':'Add your sound, tell your story or submit a dance. We build the diary of Italian sound systems together.',
     'grow.sound':'Add your sound','grow.event':'Submit an event','grow.contact':'Write to us',
     'sd.chip':'Sound System','sd.founded':'Founded','sd.region':'Region','sd.city':'City','sd.story':'The story',
@@ -2085,7 +2088,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
   }
 
   document.querySelectorAll('[data-lang-switch] button').forEach(function(b){
-    b.addEventListener('click', function(){ applyLanguage(b.dataset.lang); });
+    b.addEventListener('click', function(){ applyLanguage(b.dataset.lang); if(typeof renderEventsWeekView === 'function') renderEventsWeekView(); });
   });
 
   // header scroll shadow
@@ -2541,6 +2544,47 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     setupTilt(wrap);
     observeReveals(wrap);
   }
+  function renderEventsWeekView(){
+    var wrap = document.getElementById('eventsWeekWrap');
+    if(!wrap) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#eventsPageGrid [data-event-card]'));
+    var MI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+    var ME = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    function monday(d){ var x = new Date(d); x.setHours(0,0,0,0); var w = (x.getDay() + 6) % 7; x.setDate(x.getDate() - w); return x; }
+    function key(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function label(m){
+      var e = new Date(m); e.setDate(e.getDate() + 6);
+      var M = currentLang === 'en' ? ME : MI;
+      if(m.getMonth() === e.getMonth()) return m.getDate() + ' – ' + e.getDate() + ' ' + M[e.getMonth()];
+      return m.getDate() + ' ' + M[m.getMonth()] + ' – ' + e.getDate() + ' ' + M[e.getMonth()];
+    }
+    var thisMon = key(monday(new Date())), nx = monday(new Date()); nx.setDate(nx.getDate() + 7); var nextMon = key(nx);
+    var groups = {}, order = [];
+    cards.sort(function(a, b){ return (a.dataset.date || '') < (b.dataset.date || '') ? -1 : 1; }).forEach(function(c){
+      if(!c.dataset.date) return;
+      var m = monday(c.dataset.date + 'T12:00:00'), k = key(m);
+      if(!groups[k]){ groups[k] = {mon: m, cards: []}; order.push(k); }
+      groups[k].cards.push(c);
+    });
+    wrap.innerHTML = '';
+    order.forEach(function(k){
+      var g = groups[k];
+      var section = document.createElement('div');
+      section.className = 'events-month-group events-week-group';
+      var h3 = document.createElement('h3');
+      h3.className = 'events-month-label';
+      h3.textContent = label(g.mon);
+      var tagKey = k === thisMon ? 'events.week.this' : (k === nextMon ? 'events.week.next' : '');
+      if(tagKey){ var tg = document.createElement('span'); tg.className = 'events-week-tag'; tg.textContent = t(tagKey); h3.appendChild(tg); }
+      var grid = document.createElement('div');
+      grid.className = 'event-grid evc-grid';
+      g.cards.forEach(function(c){ var cl = c.cloneNode(true); cl.classList.remove('reveal'); grid.appendChild(cl); });
+      section.appendChild(h3);
+      section.appendChild(grid);
+      wrap.appendChild(section);
+    });
+    setupTilt(wrap);
+  }
   function populateEventsFilterOptions(){
     var cards = Array.prototype.slice.call(document.querySelectorAll('#eventsPageGrid [data-event-card]'));
     var locEl = document.getElementById('eventsLocFilter');
@@ -2590,8 +2634,10 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
         toggleEl.querySelectorAll('button').forEach(function(x){ x.classList.remove('active'); });
         b.classList.add('active');
         var view = b.getAttribute('data-view');
-        if(gridEl) gridEl.classList.toggle('is-hidden', view === 'month');
+        var weekEl = document.getElementById('eventsWeekWrap');
+        if(gridEl) gridEl.classList.toggle('is-hidden', view !== 'list');
         if(monthEl) monthEl.classList.toggle('is-hidden', view !== 'month');
+        if(weekEl) weekEl.classList.toggle('is-hidden', view !== 'week');
       });
     });
   }
@@ -2721,11 +2767,11 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
       b.addEventListener('click', function(){ if(pageFromHash() === 'sound') renderSoundDetail((location.hash.split('/')[1] || '').trim()); });
     });
   })();
-  Object.assign(I18N.it, {"f.eyebrow":"Fai crescere l’archivio","f.title":"Aggiungi il tuo sound","f.lead":"Sound System Diaries è il diario dei sound system italiani e lo costruiamo insieme. Mandaci il tuo sound o il tuo evento: controlliamo tutto e lo pubblichiamo sul sito.","f.title.event":"Aggiungi il tuo evento","f.tab.sound":"Il tuo sound","f.tab.event":"Il tuo evento","f.choose":"Scegli…","f.other":"Altro","f.s.sec1":"Il sound","f.s.name":"Nome del sound","f.s.name.ph":"es. Dubass Sound System","f.city":"Città","f.region":"Regione","f.s.founded":"Anno di fondazione","f.s.founded.ph":"es. 2003","f.s.crew":"Crew","f.s.crew.ph":"nomi o soprannomi","f.s.setup":"L’impianto","f.s.setup.ph":"es. 4 bassi, autocostruito, vinile","f.s.music":"Musica","f.s.music.ph":"es. roots, dub, steppers","f.s.sec2":"La vostra storia","f.s.story":"Raccontaci il sound","f.s.story.ph":"Come e quando siete nati, da dove viene il nome, che musica suonate, il vostro messaggio, le serate e i momenti più importanti…","f.s.story.hint":"Bastano 5-10 righe. La pubblichiamo nella vostra scheda così come la scrivete, al massimo sistemiamo qualche refuso.","f.s.story_en":"La storia in inglese (facoltativo)","f.s.story_en.hint":"Se non ce l’avete, la traduciamo noi per la versione inglese del sito.","f.s.sec3":"Le foto","f.s.photo1":"Foto del sound","f.s.photo1.btn":"Carica la foto del sound","f.s.photo2":"Foto della crew","f.s.photo2.btn":"Carica la foto della crew","f.tap":"Tocca per scegliere un’immagine","f.credit":"Foto di","f.credit.ph":"nome del fotografo, se c’è","f.photo.hint":"Meglio foto orizzontali, nitide e con il sound intero. Le ridimensioniamo noi.","f.s.sec4":"Dove trovarvi","f.ig":"Instagram","f.ig.ph":"@vostrosound","f.fb":"Facebook","f.fb.ph":"link alla pagina","f.link":"Altro link","f.link.ph":"sito, Bandcamp, YouTube…","f.sec.contact":"Il referente","f.cname":"Nome e cognome","f.cmail":"Email","f.cphone":"Telefono (facoltativo)","f.cphone.hint":"Lo usiamo solo se dobbiamo chiedervi qualcosa. Non viene pubblicato.","f.c.photos":"Ho i diritti sulle foto (o il permesso del fotografo) e autorizzo Sound System Diaries a pubblicarle sul sito e sui social, insieme ai testi.","f.c.flyer":"Autorizzo Sound System Diaries a pubblicare il flyer e le informazioni dell’evento sul sito e sui social.","f.c.privacy":"Ho letto l’informativa privacy e acconsento al trattamento dei dati per gestire la richiesta.","f.s.send":"Invia il tuo sound","f.e.send":"Invia il tuo evento","f.e.sec1":"L’evento","f.e.flyer":"Flyer","f.e.flyer.btn":"Carica il flyer","f.e.flyer.hint":"Il flyer ufficiale della serata. Lo pubblichiamo nella pagina eventi.","f.e.name":"Nome della serata","f.e.name.ph":"es. Backabush meets Echotronix","f.e.date":"Data","f.e.time":"Orario di inizio","f.e.venue":"Locale / spazio","f.e.venue.ph":"es. Sottotetto Soundclub","f.e.address":"Indirizzo","f.e.address.ph":"via e numero civico","f.e.lineup":"Sound e artisti","f.e.lineup.ph":"es. Dubass, Sista Maria…","f.e.entry":"Ingresso","f.e.entry.ph":"es. 10€ con tessera, gratuito…","f.e.link.ph":"evento Facebook, biglietti…","f.e.desc":"Altre informazioni","f.sending":"Invio in corso…","f.err":"Qualcosa è andato storto. Riprova o scrivici a soundsystemdiaries@gmail.com","f.err.big":"Le foto sono troppo pesanti: prova con immagini più piccole.","f.thanks.t":"Ricevuto, grazie!","f.thanks.p":"Controlliamo tutto e lo pubblichiamo appena possibile. Se ci serve qualcosa ti scriviamo all’email che hai lasciato. Big up!","f.thanks.back":"Vai all’archivio","f.thanks.again":"Invia un altro","f.privacy.link":"Informativa privacy","grow.event":"Aggiungi il tuo evento","contact.page.ctaSound":"Aggiungi il tuo sound","contact.page.ctaSession":"Aggiungi il tuo evento","page.title.submit":"Aggiungi il tuo sound — Sound System Diaries",});
-  Object.assign(I18N.en, {"f.eyebrow":"Grow the archive","f.title":"Add your sound","f.lead":"Sound System Diaries is the diary of Italian sound systems and we build it together. Send us your sound or your event: we check everything and publish it on the site.","f.title.event":"Add your event","f.tab.sound":"Your sound","f.tab.event":"Your event","f.choose":"Choose…","f.other":"Other","f.s.sec1":"The sound","f.s.name":"Sound name","f.s.name.ph":"e.g. Dubass Sound System","f.city":"City","f.region":"Region","f.s.founded":"Year founded","f.s.founded.ph":"e.g. 2003","f.s.crew":"Crew","f.s.crew.ph":"names or nicknames","f.s.setup":"The system","f.s.setup.ph":"e.g. 4 scoops, self-built, vinyl","f.s.music":"Music","f.s.music.ph":"e.g. roots, dub, steppers","f.s.sec2":"Your story","f.s.story":"Tell us about the sound","f.s.story.ph":"How and when you started, where the name comes from, what you play, your message, your nights and key moments…","f.s.story.hint":"5-10 lines are enough. We publish it on your page as you write it, at most fixing a few typos.","f.s.story_en":"Story in Italian (optional)","f.s.story_en.hint":"If you don’t have it, we translate it for the Italian version of the site.","f.s.sec3":"Photos","f.s.photo1":"Sound photo","f.s.photo1.btn":"Upload the sound photo","f.s.photo2":"Crew photo","f.s.photo2.btn":"Upload the crew photo","f.tap":"Tap to choose an image","f.credit":"Photo by","f.credit.ph":"photographer’s name, if any","f.photo.hint":"Sharp landscape photos with the whole system work best. We resize them for you.","f.s.sec4":"Where to find you","f.ig":"Instagram","f.ig.ph":"@yoursound","f.fb":"Facebook","f.fb.ph":"link to your page","f.link":"Other link","f.link.ph":"website, Bandcamp, YouTube…","f.sec.contact":"Contact person","f.cname":"Full name","f.cmail":"Email","f.cphone":"Phone (optional)","f.cphone.hint":"Only used if we need to ask you something. Never published.","f.c.photos":"I own the rights to the photos (or have the photographer’s permission) and allow Sound System Diaries to publish them on the site and on social media, together with the texts.","f.c.flyer":"I allow Sound System Diaries to publish the flyer and the event details on the site and on social media.","f.c.privacy":"I have read the privacy notice and agree to my data being used to handle this request.","f.s.send":"Send your sound","f.e.send":"Send your event","f.e.sec1":"The event","f.e.flyer":"Flyer","f.e.flyer.btn":"Upload the flyer","f.e.flyer.hint":"The official flyer of the night. We publish it on the events page.","f.e.name":"Event name","f.e.name.ph":"e.g. Backabush meets Echotronix","f.e.date":"Date","f.e.time":"Start time","f.e.venue":"Venue","f.e.venue.ph":"e.g. Sottotetto Soundclub","f.e.address":"Address","f.e.address.ph":"street and number","f.e.lineup":"Sounds and artists","f.e.lineup.ph":"e.g. Dubass, Sista Maria…","f.e.entry":"Entry","f.e.entry.ph":"e.g. €10 with membership, free…","f.e.link.ph":"Facebook event, tickets…","f.e.desc":"More info","f.sending":"Sending…","f.err":"Something went wrong. Try again or write to soundsystemdiaries@gmail.com","f.err.big":"The photos are too large: try smaller images.","f.thanks.t":"Received, thank you!","f.thanks.p":"We check everything and publish it as soon as possible. If we need anything we’ll write to the email you left. Big up!","f.thanks.back":"Go to the archive","f.thanks.again":"Send another","f.privacy.link":"Privacy notice","grow.event":"Add your event","contact.page.ctaSound":"Add your sound","contact.page.ctaSession":"Add your event","page.title.submit":"Add your sound — Sound System Diaries",});
+  Object.assign(I18N.it, {"f.eyebrow":"Fai crescere il diario","f.title":"Aggiungi il tuo sound","f.lead":"Sound System Diaries è il diario dei sound system italiani e lo costruiamo insieme. Mandaci il tuo sound o il tuo evento: controlliamo tutto e lo pubblichiamo sul sito.","f.title.event":"Aggiungi il tuo evento","f.tab.sound":"Il tuo sound","f.tab.event":"Il tuo evento","f.choose":"Scegli…","f.other":"Altro","f.s.sec1":"Il sound","f.s.name":"Nome del sound","f.s.name.ph":"es. Dubass Sound System","f.city":"Città","f.region":"Regione","f.s.founded":"Anno di fondazione","f.s.founded.ph":"es. 2003","f.s.crew":"Crew","f.s.crew.ph":"nomi o soprannomi","f.s.setup":"L’impianto","f.s.setup.ph":"es. 4 bassi, autocostruito, vinile","f.s.music":"Musica","f.s.music.ph":"es. roots, dub, steppers","f.s.sec2":"La vostra storia","f.s.story":"Raccontaci il sound","f.s.story.ph":"Come e quando siete nati, da dove viene il nome, che musica suonate, il vostro messaggio, le serate e i momenti più importanti…","f.s.story.hint":"Bastano 5-10 righe. La pubblichiamo nella vostra scheda così come la scrivete, al massimo sistemiamo qualche refuso.","f.s.story_en":"La storia in inglese (facoltativo)","f.s.story_en.hint":"Se non ce l’avete, la traduciamo noi per la versione inglese del sito.","f.s.sec3":"Le foto","f.s.photo1":"Foto del sound","f.s.photo1.btn":"Carica la foto del sound","f.s.photo2":"Foto della crew","f.s.photo2.btn":"Carica la foto della crew","f.tap":"Tocca per scegliere un’immagine","f.credit":"Foto di","f.credit.ph":"nome del fotografo, se c’è","f.photo.hint":"Meglio foto orizzontali, nitide e con il sound intero. Le ridimensioniamo noi.","f.s.sec4":"Dove trovarvi","f.ig":"Instagram","f.ig.ph":"@vostrosound","f.fb":"Facebook","f.fb.ph":"link alla pagina","f.link":"Altro link","f.link.ph":"sito, Bandcamp, YouTube…","f.sec.contact":"Il referente","f.cname":"Nome e cognome","f.cmail":"Email","f.cphone":"Telefono (facoltativo)","f.cphone.hint":"Lo usiamo solo se dobbiamo chiedervi qualcosa. Non viene pubblicato.","f.c.photos":"Ho i diritti sulle foto (o il permesso del fotografo) e autorizzo Sound System Diaries a pubblicarle sul sito e sui social, insieme ai testi.","f.c.flyer":"Autorizzo Sound System Diaries a pubblicare il flyer e le informazioni dell’evento sul sito e sui social.","f.c.privacy":"Ho letto l’informativa privacy e acconsento al trattamento dei dati per gestire la richiesta.","f.s.send":"Invia il tuo sound","f.e.send":"Invia il tuo evento","f.e.sec1":"L’evento","f.e.flyer":"Flyer","f.e.flyer.btn":"Carica il flyer","f.e.flyer.hint":"Il flyer ufficiale della serata. Lo pubblichiamo nella pagina eventi.","f.e.name":"Nome della serata","f.e.name.ph":"es. Backabush meets Echotronix","f.e.date":"Data","f.e.time":"Orario di inizio","f.e.venue":"Locale / spazio","f.e.venue.ph":"es. Sottotetto Soundclub","f.e.address":"Indirizzo","f.e.address.ph":"via e numero civico","f.e.lineup":"Sound e artisti","f.e.lineup.ph":"es. Dubass, Sista Maria…","f.e.entry":"Ingresso","f.e.entry.ph":"es. 10€ con tessera, gratuito…","f.e.link.ph":"evento Facebook, biglietti…","f.e.desc":"Altre informazioni","f.sending":"Invio in corso…","f.err":"Qualcosa è andato storto. Riprova o scrivici a soundsystemdiaries@gmail.com","f.err.big":"Le foto sono troppo pesanti: prova con immagini più piccole.","f.thanks.t":"Ricevuto, grazie!","f.thanks.p":"Controlliamo tutto e lo pubblichiamo appena possibile. Se ci serve qualcosa ti scriviamo all’email che hai lasciato. Big up!","f.thanks.back":"Vai al diario","f.thanks.again":"Invia un altro","f.privacy.link":"Informativa privacy","grow.event":"Aggiungi il tuo evento","contact.page.ctaSound":"Aggiungi il tuo sound","contact.page.ctaSession":"Aggiungi il tuo evento","page.title.submit":"Aggiungi il tuo sound — Sound System Diaries",});
+  Object.assign(I18N.en, {"f.eyebrow":"Grow the diary","f.title":"Add your sound","f.lead":"Sound System Diaries is the diary of Italian sound systems and we build it together. Send us your sound or your event: we check everything and publish it on the site.","f.title.event":"Add your event","f.tab.sound":"Your sound","f.tab.event":"Your event","f.choose":"Choose…","f.other":"Other","f.s.sec1":"The sound","f.s.name":"Sound name","f.s.name.ph":"e.g. Dubass Sound System","f.city":"City","f.region":"Region","f.s.founded":"Year founded","f.s.founded.ph":"e.g. 2003","f.s.crew":"Crew","f.s.crew.ph":"names or nicknames","f.s.setup":"The system","f.s.setup.ph":"e.g. 4 scoops, self-built, vinyl","f.s.music":"Music","f.s.music.ph":"e.g. roots, dub, steppers","f.s.sec2":"Your story","f.s.story":"Tell us about the sound","f.s.story.ph":"How and when you started, where the name comes from, what you play, your message, your nights and key moments…","f.s.story.hint":"5-10 lines are enough. We publish it on your page as you write it, at most fixing a few typos.","f.s.story_en":"Story in Italian (optional)","f.s.story_en.hint":"If you don’t have it, we translate it for the Italian version of the site.","f.s.sec3":"Photos","f.s.photo1":"Sound photo","f.s.photo1.btn":"Upload the sound photo","f.s.photo2":"Crew photo","f.s.photo2.btn":"Upload the crew photo","f.tap":"Tap to choose an image","f.credit":"Photo by","f.credit.ph":"photographer’s name, if any","f.photo.hint":"Sharp landscape photos with the whole system work best. We resize them for you.","f.s.sec4":"Where to find you","f.ig":"Instagram","f.ig.ph":"@yoursound","f.fb":"Facebook","f.fb.ph":"link to your page","f.link":"Other link","f.link.ph":"website, Bandcamp, YouTube…","f.sec.contact":"Contact person","f.cname":"Full name","f.cmail":"Email","f.cphone":"Phone (optional)","f.cphone.hint":"Only used if we need to ask you something. Never published.","f.c.photos":"I own the rights to the photos (or have the photographer’s permission) and allow Sound System Diaries to publish them on the site and on social media, together with the texts.","f.c.flyer":"I allow Sound System Diaries to publish the flyer and the event details on the site and on social media.","f.c.privacy":"I have read the privacy notice and agree to my data being used to handle this request.","f.s.send":"Send your sound","f.e.send":"Send your event","f.e.sec1":"The event","f.e.flyer":"Flyer","f.e.flyer.btn":"Upload the flyer","f.e.flyer.hint":"The official flyer of the night. We publish it on the events page.","f.e.name":"Event name","f.e.name.ph":"e.g. Backabush meets Echotronix","f.e.date":"Date","f.e.time":"Start time","f.e.venue":"Venue","f.e.venue.ph":"e.g. Sottotetto Soundclub","f.e.address":"Address","f.e.address.ph":"street and number","f.e.lineup":"Sounds and artists","f.e.lineup.ph":"e.g. Dubass, Sista Maria…","f.e.entry":"Entry","f.e.entry.ph":"e.g. €10 with membership, free…","f.e.link.ph":"Facebook event, tickets…","f.e.desc":"More info","f.sending":"Sending…","f.err":"Something went wrong. Try again or write to soundsystemdiaries@gmail.com","f.err.big":"The photos are too large: try smaller images.","f.thanks.t":"Received, thank you!","f.thanks.p":"We check everything and publish it as soon as possible. If we need anything we’ll write to the email you left. Big up!","f.thanks.back":"Go to the diary","f.thanks.again":"Send another","f.privacy.link":"Privacy notice","grow.event":"Add your event","contact.page.ctaSound":"Add your sound","contact.page.ctaSession":"Add your event","page.title.submit":"Add your sound — Sound System Diaries",});
 
-  Object.assign(I18N.it, {"ns.tag":"Aggiunto di recente","ns.since":"dal","ns.eyebrow":"L’archivio cresce","ns.title":"Aggiunti di recente","ns.all":"Scopri tutti",});
-  Object.assign(I18N.en, {"ns.tag":"Recently added","ns.since":"since","ns.eyebrow":"The archive grows","ns.title":"Recently added","ns.all":"Discover all",});
+  Object.assign(I18N.it, {"ns.tag":"Aggiunto di recente","ns.since":"dal","ns.eyebrow":"Il diario cresce","ns.title":"Aggiunti di recente","ns.all":"Scopri tutti",});
+  Object.assign(I18N.en, {"ns.tag":"Recently added","ns.since":"since","ns.eyebrow":"The diary grows","ns.title":"Recently added","ns.all":"Discover all",});
   /*@EVENT_I18N*/
   // ===== events v3 + new sounds carousel =====
   (function(){
@@ -2887,6 +2933,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
   })();
   wireSoundCardLinks();
   renderEventsMonthView();
+  renderEventsWeekView();
   setupEventsViewToggle();
   setupEventSubmitModal();
   populateDiariesFilterOptions();
