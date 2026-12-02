@@ -2101,6 +2101,20 @@
       "facebook": "",
       "lat": 43.7696,
       "lon": 11.2558
+    },
+    {
+      "id": "onderootz-family",
+      "name": "Onderootz Family",
+      "photo": "/img/91f675c845a3.webp",
+      "city": "Brescia",
+      "region": "Lombardia",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/onderootz_family_sound_system/",
+      "facebook": "",
+      "lat": 45.5416,
+      "lon": 10.2118
     }
   ]
 }
