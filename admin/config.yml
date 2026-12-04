@@ -73,6 +73,16 @@ collections:
               - {label: "Nome", name: "name", widget: "string", hint: "Es. Dubass Sound System"}
               - {label: "Indirizzo della scheda", name: "id", widget: "string", required: false, hint: "Diventa soundsystemdiaries.it/sound/QUESTO/. Lascia vuoto per i sound nuovi (si crea dal nome). Non cambiarlo per i sound già pubblicati, altrimenti il vecchio link smette di funzionare."}
               - {label: "Foto del sound", name: "photo", widget: "image", required: false}
+              - label: "Altre foto (facoltative)"
+                name: "photos"
+                widget: "list"
+                required: false
+                label_singular: "foto"
+                hint: "Altre foto dello stesso sound: nella scheda compaiono sotto la foto principale e si sfogliano."
+                summary: "{{fields.credit}}"
+                fields:
+                  - {label: "Foto", name: "src", widget: "image"}
+                  - {label: "Credito foto (facoltativo)", name: "credit", widget: "string", required: false, hint: "Es. il nome del fotografo"}
               - {label: "Città", name: "city", widget: "string", required: false}
               - label: "Regione"
                 name: "region"

@@ -762,6 +762,14 @@
   @keyframes sd3p{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
   .sd3-locname{margin-top:14px;font-family:var(--f-display);text-transform:uppercase;font-size:1.5rem;color:var(--cream)}
   .sd3-locname span{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;color:var(--gold);vertical-align:4px}
+  .sd3-thumbs{display:flex;gap:8px;margin:10px 14px 0;overflow-x:auto;scrollbar-width:thin}
+  .sd3-thumbs button{flex:0 0 auto;width:84px;height:63px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#0c0c0b;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+  .sd3-thumbs button img{display:block;width:100%;height:100%;object-fit:cover}
+  .sd3-thumbs button.on,.sd3-thumbs button:hover{opacity:1;border-color:var(--gold)}
+  .sd3-pnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(12,12,11,.72);color:var(--cream);font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .sd3-pnav:hover{background:var(--red)}.sd3-pnav.p{left:12px}.sd3-pnav.n{right:12px}
+  .sd3-count{position:absolute;left:12px;bottom:12px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.08em;background:rgba(12,12,11,.72);color:var(--cream);padding:5px 9px;border-radius:8px}
+  .sd3-lightbox .sd3-pnav{top:50%;width:48px;height:48px;background:rgba(243,226,176,.12)}
   .sd3-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(12,12,11,.94);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
   .sd3-lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
   .sd3-lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:var(--cream);font-size:1.1rem;cursor:pointer}
@@ -2428,12 +2436,17 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     }
     var placeFull = [s.city, s.region, (s.region ? 'Italia' : '')].filter(Boolean).join(', ') || placeTxt;
     var socialHtml = social.map(function(h){ return h.replace(/class="btn[^"]*"/, 'class="sd3-btn"'); }).join('');
+    // main photo first, then any extra photos of the same sound (data/sounds.json → photos)
+    var pics = imgEl ? [{src: imgEl.getAttribute('src'), credit: s.photoCredit || null, url: s.photoCreditUrl || null}].concat(s.gallery || []) : [];
+    var creditHtml = function(p){ return p.credit ? esc(Ld('sd.photo')) + ' ' + (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noreferrer">' + esc(p.credit) + '</a>' : esc(p.credit)) : ''; };
     el.innerHTML =
       '<div class="sd2 sd3 reveal">' +
         '<div class="sd3-grid">' +
           '<div class="sd3-card sd3-main">' +
-            '<div class="sd3-photo">' + photoHtml + (photoHtml.indexOf('<img') === 0 ? '<button type="button" class="sd3-zoom" id="sdZoom" aria-label="' + esc(Ld('sd.zoom')) + '">' + IC.zoom + '</button>' : '') + '</div>' +
-            (s.photoCredit ? '<p class="sd3-credit">' + esc(Ld('sd.photo')) + ' ' + (s.photoCreditUrl ? '<a href="' + esc(s.photoCreditUrl) + '" target="_blank" rel="noreferrer">' + esc(s.photoCredit) + '</a>' : esc(s.photoCredit)) + '</p>' : '') +
+            '<div class="sd3-photo">' + photoHtml + (photoHtml.indexOf('<img') === 0 ? '<button type="button" class="sd3-zoom" id="sdZoom" aria-label="' + esc(Ld('sd.zoom')) + '">' + IC.zoom + '</button>' : '') +
+              (pics.length > 1 ? '<button type="button" class="sd3-pnav p" aria-label="‹">‹</button><button type="button" class="sd3-pnav n" aria-label="›">›</button><span class="sd3-count">1 / ' + pics.length + '</span>' : '') + '</div>' +
+            (pics.length > 1 ? '<div class="sd3-thumbs">' + pics.map(function(p, i){ return '<button type="button" data-i="' + i + '"' + (i ? '' : ' class="on"') + '><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(s.name) + ' ' + (i + 1) + '"></button>'; }).join('') + '</div>' : '') +
+            '<p class="sd3-credit" id="sdCredit"' + (pics.length && pics[0].credit ? '' : ' hidden') + '>' + (pics.length ? creditHtml(pics[0]) : '') + '</p>' +
             '<div class="sd3-body">' +
               '<span class="sd3-chip">' + esc(Ld('sd.chip')) + '</span>' +
               '<h1>' + esc(s.name) + '</h1>' +
@@ -2452,12 +2465,34 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
         '<a class="sd2-back" href="#sounds">← ' + esc(Ld('sd.back')) + '</a>' +
         document.querySelector('.grow').outerHTML +
       '</div>';
+    var cur = 0;
+    var showPic = function(i){
+      if(pics.length < 2) return;
+      cur = (i + pics.length) % pics.length;
+      var im = el.querySelector('.sd3-photo img'); if(im) im.setAttribute('src', pics[cur].src);
+      var cn = el.querySelector('.sd3-count'); if(cn) cn.textContent = (cur + 1) + ' / ' + pics.length;
+      el.querySelectorAll('.sd3-thumbs button').forEach(function(b, k){ b.classList.toggle('on', k === cur); });
+      var cr = document.getElementById('sdCredit'); if(cr){ cr.innerHTML = creditHtml(pics[cur]); cr.hidden = !pics[cur].credit; }
+    };
+    el.querySelectorAll('.sd3-thumbs button').forEach(function(b){ b.addEventListener('click', function(){ showPic(+b.dataset.i); }); });
+    var pp = el.querySelector('.sd3-photo .sd3-pnav.p'), pn = el.querySelector('.sd3-photo .sd3-pnav.n');
+    if(pp) pp.addEventListener('click', function(){ showPic(cur - 1); });
+    if(pn) pn.addEventListener('click', function(){ showPic(cur + 1); });
+    var swipe = function(node, go){ var x0 = null;
+      node.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive: true});
+      node.addEventListener('touchend', function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }); };
+    var ph = el.querySelector('.sd3-photo'); if(ph && pics.length > 1) swipe(ph, function(d){ showPic(cur + d); });
     var zb = document.getElementById('sdZoom');
     if(zb) zb.addEventListener('click', function(){
-      var src = el.querySelector('.sd3-photo img').getAttribute('src');
       var lb = document.createElement('div'); lb.className = 'sd3-lightbox';
-      lb.innerHTML = '<img loading="lazy" decoding="async" src="' + src + '" alt="' + esc(s.name) + '"><button type="button" aria-label="Chiudi">✕</button>';
-      lb.addEventListener('click', function(){ lb.remove(); document.body.style.overflow = ''; });
+      lb.innerHTML = '<img decoding="async" src="' + esc(pics[cur].src) + '" alt="' + esc(s.name) + '"><button type="button" aria-label="Chiudi">✕</button>' +
+        (pics.length > 1 ? '<button type="button" class="sd3-pnav p" aria-label="‹">‹</button><button type="button" class="sd3-pnav n" aria-label="›">›</button>' : '');
+      var close = function(){ lb.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); };
+      var go = function(d){ showPic(cur + d); lb.querySelector('img').setAttribute('src', pics[cur].src); };
+      var key = function(e){ if(e.key === 'Escape') close(); else if(pics.length > 1 && e.key === 'ArrowLeft') go(-1); else if(pics.length > 1 && e.key === 'ArrowRight') go(1); };
+      lb.addEventListener('click', function(e){ var b = e.target.closest('.sd3-pnav'); if(b){ e.stopPropagation(); go(b.classList.contains('p') ? -1 : 1); return; } close(); });
+      if(pics.length > 1) swipe(lb, go);
+      document.addEventListener('keydown', key);
       document.body.appendChild(lb); document.body.style.overflow = 'hidden';
     });
     document.title = s.name + ' — Sound System Diaries';

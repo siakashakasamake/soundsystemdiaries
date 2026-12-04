@@ -908,7 +908,17 @@
       "instagram": "https://www.instagram.com/tiberias.towa/",
       "facebook": "",
       "lat": 45.438,
-      "lon": 10.992
+      "lon": 10.992,
+      "photos": [
+        {
+          "src": "/img/b4519cb38399.webp",
+          "credit": ""
+        },
+        {
+          "src": "/img/4ff983e4786b.webp",
+          "credit": ""
+        }
+      ]
     },
     {
       "id": "wavedub",
@@ -2129,7 +2139,13 @@
       "facebook": "",
       "lat": 44.8381,
       "lon": 11.6198,
-      "photo_credit": "Claudia Noferini"
+      "photo_credit": "Claudia Noferini",
+      "photos": [
+        {
+          "src": "/img/00f617f10c96.webp",
+          "credit": "Claudia Noferini"
+        }
+      ]
     },
     {
       "id": "double-spliff",
@@ -2143,7 +2159,13 @@
       "instagram": "https://www.instagram.com/doublespliffsoundsystem/",
       "facebook": "https://www.facebook.com/share/1CG27pxjtV/",
       "lat": null,
-      "lon": null
+      "lon": null,
+      "photos": [
+        {
+          "src": "/img/273754becd2b.webp",
+          "credit": ""
+        }
+      ]
     }
   ]
 }
