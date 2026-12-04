@@ -1412,14 +1412,14 @@
     },
     {
       "id": "lions-way",
-      "name": "Lion's Way",
+      "name": "Lion's Way Sound System",
       "photo": "",
       "city": "Roma",
       "region": "Lazio",
-      "founded": null,
+      "founded": 2007,
       "story": "",
       "story_en": "",
-      "instagram": "",
+      "instagram": "https://www.instagram.com/lionsway.soundsystem/",
       "facebook": "",
       "lat": 41.903,
       "lon": 12.496
@@ -1720,14 +1720,14 @@
     },
     {
       "id": "tiburzi",
-      "name": "Tiburzi",
+      "name": "Tiburzi Sound System",
       "photo": "",
       "city": "Maremma",
       "region": "Toscana",
       "founded": null,
       "story": "",
       "story_en": "",
-      "instagram": "",
+      "instagram": "https://www.instagram.com/tiburzi_sound.system/",
       "facebook": "",
       "lat": 42.76,
       "lon": 11.114
@@ -1776,14 +1776,14 @@
     },
     {
       "id": "freedom",
-      "name": "Freedom",
+      "name": "Freedom Sound System",
       "photo": "",
       "city": "Belvedere Ostrense",
       "region": "Marche",
       "founded": null,
       "story": "",
       "story_en": "",
-      "instagram": "",
+      "instagram": "https://www.instagram.com/freedom.sound.system/",
       "facebook": "",
       "lat": 43.58,
       "lon": 13.166
@@ -2166,6 +2166,90 @@
           "credit": ""
         }
       ]
+    },
+    {
+      "id": "poorman-skank",
+      "name": "PoormanSkank SoundSystem",
+      "photo": "",
+      "city": "Pesaro",
+      "region": "Marche",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/poormanskank.soundsystem/",
+      "facebook": "",
+      "lat": 43.9098,
+      "lon": 12.9131
+    },
+    {
+      "id": "jah-road",
+      "name": "Jah Road Hi-Fi",
+      "photo": "",
+      "city": "Napoli",
+      "region": "Campania",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/jahroad_hifi/",
+      "facebook": "",
+      "lat": 40.8518,
+      "lon": 14.2681
+    },
+    {
+      "id": "red-roots",
+      "name": "Red Roots Hi-Fi",
+      "photo": "",
+      "city": "Maiolo",
+      "region": "Emilia-Romagna",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/redroots_hifi/",
+      "facebook": "",
+      "lat": 43.8735,
+      "lon": 12.3117
+    },
+    {
+      "id": "livication",
+      "name": "Livication Sound System",
+      "photo": "",
+      "city": "",
+      "region": "",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/livication_sound_system/",
+      "facebook": "",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "ingels-harps",
+      "name": "Ingel's Harps Sound System",
+      "photo": "",
+      "city": "",
+      "region": "",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/ingels_harps_/",
+      "facebook": "",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "30carte",
+      "name": "30Carte Soundsystem",
+      "photo": "",
+      "city": "Sorio",
+      "region": "Veneto",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/30carte.soundsystem/",
+      "facebook": "",
+      "lat": 45.453,
+      "lon": 11.333
     }
   ]
 }
