@@ -2187,7 +2187,7 @@
       "photo": "",
       "city": "Napoli",
       "region": "Campania",
-      "founded": null,
+      "founded": 2022,
       "story": "",
       "story_en": "",
       "instagram": "https://www.instagram.com/jahroad_hifi/",
@@ -2250,6 +2250,48 @@
       "facebook": "",
       "lat": 45.453,
       "lon": 11.333
+    },
+    {
+      "id": "wicked-and-wild",
+      "name": "Wicked and Wild Sound System",
+      "photo": "",
+      "city": "Matera",
+      "region": "Basilicata",
+      "founded": 2024,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/wicked_and_wild_sound_system/",
+      "facebook": "",
+      "lat": 40.6664,
+      "lon": 16.6044
+    },
+    {
+      "id": "mind-and-nature",
+      "name": "Mind&Nature Sound System",
+      "photo": "",
+      "city": "Bergamo",
+      "region": "Lombardia",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/mind_and_nature_sound/",
+      "facebook": "",
+      "lat": 45.6983,
+      "lon": 9.6773
+    },
+    {
+      "id": "powa-flowa",
+      "name": "Powa Flowa Sound System",
+      "photo": "",
+      "city": "",
+      "region": "",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/powaflowasoundsystem/",
+      "facebook": "",
+      "lat": null,
+      "lon": null
     }
   ]
 }
