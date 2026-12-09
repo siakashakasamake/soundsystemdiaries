@@ -97,6 +97,10 @@ if hidden:
     sounds = [x for x in sounds if visible(x)]
 BYID = {x['id']: x for x in sounds}
 BYNAME = {x['name'].lower(): x for x in sounds}
+# i nomi sono senza "Sound System": eventi e liste che lo scrivono ancora trovano lo stesso la scheda
+for x in sounds:
+    for suf in (' sound system', ' soundsystem'):
+        BYNAME.setdefault(x['name'].lower() + suf, x)
 find = lambda v: BYNAME.get(str(v).strip().lower()) or BYID.get(slug(v))
 
 map_data = []

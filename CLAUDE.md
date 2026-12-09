@@ -10,7 +10,7 @@ Lo stile grafico è in `guida/stile-ssd.html`, i modelli in `guida/modelli/`.
 - **Mai pubblicare il sito senza un "pubblica" esplicito di Shaka.** Pubblicare = push su `main` (Netlify ricostruisce da solo).
 - SSD **non è un archivio ma un diario**: scrivere sempre "diario", mai "archivio".
 - SSD non fa distinzioni: niente "VS", classifiche o confronti tra sound.
-- Solo fatti veri da una fonte; citazioni parola per parola. Nomi dei sound completi, scritti come li scrivono loro.
+- Solo fatti veri da una fonte; citazioni parola per parola. Nomi dei sound scritti come li scrivono loro, ma solo il nome: senza "Sound System" (es. "Freedom", non "Freedom Sound System").
 - Quando Shaka dà un testo e chiede di sistemarlo: **non cambiare le sue parole**, correggere solo refusi e punteggiatura.
 - Ogni contenuto ha un concetto e uno stile unici, diversi dai precedenti.
 - Caption corte con 5 hashtag. CTA "Tutti gli eventi su soundsystemdiaries.it", mai "Ci vediamo lì".
