@@ -1090,7 +1090,7 @@
     },
     {
       "id": "i-sciamina",
-      "name": "I-Sciamina",
+      "name": "I-Sciamina Sound System",
       "photo": "",
       "city": "Morra De Sanctis",
       "region": "Campania",
@@ -1098,7 +1098,7 @@
       "story": "",
       "story_en": "",
       "instagram": "https://www.instagram.com/isciamina/",
-      "facebook": "",
+      "facebook": "https://www.facebook.com/I.SciaminaSS",
       "lat": 40.932,
       "lon": 15.243
     },
@@ -2312,6 +2312,48 @@
       "facebook": "",
       "lat": 45.4642,
       "lon": 9.19
+    },
+    {
+      "id": "vibra-family",
+      "name": "Vibra Family Soundsystem",
+      "photo": "",
+      "city": "Vallefoglia",
+      "region": "Marche",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/vibrafamily/",
+      "facebook": "",
+      "lat": 43.8266,
+      "lon": 12.8016
+    },
+    {
+      "id": "pantiane",
+      "name": "Pantiane Sound System",
+      "photo": "",
+      "city": "Colloredo di Prato",
+      "region": "Friuli-Venezia Giulia",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/pantiane_sound_system/",
+      "facebook": "",
+      "lat": 46.0897,
+      "lon": 13.17
+    },
+    {
+      "id": "sleeping-giant",
+      "name": "Sleeping Giant Soundsystem",
+      "photo": "",
+      "city": "Teramo",
+      "region": "Abruzzo",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/sleepingiantsound/",
+      "facebook": "",
+      "lat": 42.6589,
+      "lon": 13.7044
     }
   ]
 }
