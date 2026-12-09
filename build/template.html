@@ -733,6 +733,9 @@
   .sd3-photo{position:relative;margin:14px 14px 0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#0c0c0b}
   .sd3-credit{margin:8px 16px 0;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;color:rgba(243,226,176,.6);text-align:right}.sd3-credit a{color:inherit;text-decoration:underline}
   .sd3-photo img,.sd3-photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* foto intera, senza tagli: sotto la stessa foto sfocata riempie il riquadro */
+  .sd3-photo::before{content:'';position:absolute;inset:-24px;background:var(--sdbg) center/cover no-repeat;filter:blur(22px) brightness(.45)}
+  .sd3-photo img,.sd3-photo img.ph{object-fit:contain}
   .sd3-zoom{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:10px;border:0;background:rgba(12,12,11,.72);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}
   .sd3-zoom:hover{background:var(--red)}
   .sd3-body{padding:26px 30px 30px}
@@ -2475,7 +2478,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
       '<div class="sd2 sd3 reveal">' +
         '<div class="sd3-grid">' +
           '<div class="sd3-card sd3-main">' +
-            '<div class="sd3-photo">' + photoHtml + (photoHtml.indexOf('<img') === 0 ? '<button type="button" class="sd3-zoom" id="sdZoom" aria-label="' + esc(Ld('sd.zoom')) + '">' + IC.zoom + '</button>' : '') +
+            '<div class="sd3-photo"' + (pics.length ? ' style="--sdbg:url(' + esc(pics[0].src) + ')"' : '') + '>' + photoHtml + (photoHtml.indexOf('<img') === 0 ? '<button type="button" class="sd3-zoom" id="sdZoom" aria-label="' + esc(Ld('sd.zoom')) + '">' + IC.zoom + '</button>' : '') +
               (pics.length > 1 ? '<button type="button" class="sd3-pnav p" aria-label="‹">‹</button><button type="button" class="sd3-pnav n" aria-label="›">›</button><span class="sd3-count">1 / ' + pics.length + '</span>' : '') + '</div>' +
             (pics.length > 1 ? '<div class="sd3-thumbs">' + pics.map(function(p, i){ return '<button type="button" data-i="' + i + '"' + (i ? '' : ' class="on"') + '><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(s.name) + ' ' + (i + 1) + '"></button>'; }).join('') + '</div>' : '') +
             '<p class="sd3-credit" id="sdCredit"' + (pics.length && pics[0].credit ? '' : ' hidden') + '>' + (pics.length ? creditHtml(pics[0]) : '') + '</p>' +
@@ -2501,7 +2504,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     var showPic = function(i){
       if(pics.length < 2) return;
       cur = (i + pics.length) % pics.length;
-      var im = el.querySelector('.sd3-photo img'); if(im) im.setAttribute('src', pics[cur].src);
+      var im = el.querySelector('.sd3-photo img'); if(im) im.setAttribute('src', pics[cur].src); var pb = el.querySelector('.sd3-photo'); if(pb) pb.style.setProperty('--sdbg', 'url(' + pics[cur].src + ')');
       var cn = el.querySelector('.sd3-count'); if(cn) cn.textContent = (cur + 1) + ' / ' + pics.length;
       el.querySelectorAll('.sd3-thumbs button').forEach(function(b, k){ b.classList.toggle('on', k === cur); });
       var cr = document.getElementById('sdCredit'); if(cr){ cr.innerHTML = creditHtml(pics[cur]); cr.hidden = !pics[cur].credit; }
