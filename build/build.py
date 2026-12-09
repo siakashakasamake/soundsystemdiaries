@@ -146,7 +146,7 @@ for sid in home.get('recent') or []:
     if not x:
         continue
     n_recent += 1
-    recent += (f'<a class="nsc" href="#sound/{x["id"]}"><div class="nsc-img"><img src="{esc(img_url(x.get("photo"), 800))}" alt="{esc(x["name"])}" loading="lazy">'
+    recent += (f'<a class="nsc" href="#sound/{x["id"]}"><div class="nsc-img">{(f'<img src="{esc(img_url(x.get("photo"), 800))}" alt="{esc(x["name"])}" loading="lazy">' if x.get("photo") else '<div class="ph pal-red"></div>')}'
                f'<span class="nsc-tag" data-i18n="ns.tag">Aggiunto di recente</span></div><div class="nsc-body"><h3>{esc(x["name"])}</h3>'
                + (f'<div class="evc-row"><span class="ic">{IC["cal"]}</span><span><span data-i18n="ns.since">dal</span> {esc(x["founded"])}</span></div>' if x.get('founded') else '')
                + f'<div class="evc-row"><span class="ic">{IC["pin"]}</span><span>{esc(x["place"] or "Italia")}</span></div></div></a>')
