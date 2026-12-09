@@ -324,13 +324,13 @@
     },
     {
       "id": "bassotto",
-      "name": "Bassotto",
+      "name": "Bassotto Sound System",
       "photo": "/img/105c825dfc78.webp",
       "city": "Napoli",
       "region": "Campania",
-      "founded": null,
-      "story": "",
-      "story_en": "",
+      "founded": 2023,
+      "story": "Progetto inaugurato nel dicembre 2023 presso lo storico centro sociale occupato Officina99 di Napoli.\n\nAmiamo ogni genere della reggae music, specializzati in Roots and Dub music. Cerchiamo di muoverci nel contesto degli spazi sociali proponendo messaggi di ribellione al sistema.",
+      "story_en": "A project launched in December 2023 at the historic squatted social centre Officina99 in Naples.\n\nWe love every kind of reggae music, specialising in Roots and Dub music. We try to move within social spaces, bringing messages of rebellion against the system.",
       "instagram": "https://www.instagram.com/bassotto.sound.system/",
       "facebook": "",
       "lat": 40.8518,
@@ -1202,13 +1202,13 @@
     },
     {
       "id": "l-osento",
-      "name": "L'Osento",
+      "name": "L'Osento Sound System",
       "photo": "",
       "city": "Casalbordino",
       "region": "Abruzzo",
       "founded": 2014,
-      "story": "",
-      "story_en": "",
+      "story": "L'Osento sound system ha le proprie radici sulle sponde dell'omonimo fiume, in un luogo ormai raro da trovare, dove il corso degli eventi è ancora scandito dai ritmi della natura. L'idea nasce dal selecta Dubnico, ma da subito trova sostegno e collaborazione da parte di altri selecta e produttori del posto. Grazie anche all'Abroots festival il sound incomincia ad amplificare session di rilievo!!\n\nAd oggi la formazione attuale è composta da Dubnico e Shanti Lion, impegnati ormai da anni nella diffusione della sound system culture attraverso le migliori sonorità del reggae: dagli introvabili dischi Jamaicani anni '70 fino alle proprie release e dubplate!!!",
+      "story_en": "L'Osento sound system has its roots on the banks of the river of the same name, in a place that is now rare to find, where the course of events is still marked by the rhythms of nature. The idea came from selecta Dubnico, but it immediately found support and collaboration from other local selectas and producers. Thanks also to Abroots festival, the sound began to amplify important sessions!!\n\nToday the line-up is made up of Dubnico and Shanti Lion, who have been committed for years to spreading sound system culture through the best sounds of reggae: from rare 1970s Jamaican records to their own releases and dubplates!!!",
       "instagram": "https://www.instagram.com/l_osento_sound_system/",
       "facebook": "",
       "lat": 42.129,
@@ -1263,8 +1263,8 @@
       "city": "Pennabilli",
       "region": "Emilia-Romagna",
       "founded": 2014,
-      "story": "",
-      "story_en": "",
+      "story": "Crew dall’Appennino romagnolo impegnata nella diffusione della cultura reggae (e non solo) dal 2010, costruiscono il proprio impianto nel 2014, anno in cui inizia anche il rapporto con il festival di \"Artisti in Piazza\" a Pennabilli e fondano il DUB GARDEN, yard tuttora presente all’interno del festival che tuttora ospita ogni anno tra le realtà emergenti più interessanti d’Italia.\n\nQuesta crew di musicisti e selectas continua a portare in giro questo muro di casse ed i propri vinili anno dopo anno, contribuendo all’espansione di questo movimento nel centro Italia.",
+      "story_en": "A crew from the Romagna Apennines, committed to spreading reggae culture (and more) since 2010. They built their own system in 2014, the year their relationship with the \"Artisti in Piazza\" festival in Pennabilli also began, and they founded the DUB GARDEN, a yard still part of the festival that every year hosts some of the most interesting emerging acts in Italy.\n\nThis crew of musicians and selectas keeps taking this wall of speakers and their own vinyl around year after year, helping this movement grow in central Italy.",
       "instagram": "https://www.instagram.com/dub_lab_interceptor_hifi/",
       "facebook": "",
       "lat": 43.818,
@@ -1780,9 +1780,9 @@
       "photo": "",
       "city": "Belvedere Ostrense",
       "region": "Marche",
-      "founded": null,
-      "story": "",
-      "story_en": "",
+      "founded": 2014,
+      "story": "Dal 2014 condividiamo roots e dub music, selezione di brani e produzioni originali.\n\nMusic set the people free!!",
+      "story_en": "Since 2014 we have been sharing roots and dub music, a selection of tunes and original productions.\n\nMusic set the people free!!",
       "instagram": "https://www.instagram.com/freedom.sound.system/",
       "facebook": "",
       "lat": 43.58,
@@ -2254,16 +2254,22 @@
     {
       "id": "wicked-and-wild",
       "name": "Wicked and Wild Sound System",
-      "photo": "",
+      "photo": "/img/9d650977b5fc.webp",
       "city": "Matera",
       "region": "Basilicata",
       "founded": 2024,
-      "story": "",
-      "story_en": "",
+      "story": "Il Wicked and Wild Sound System è un progetto musicale che prende vita nel marzo del 2024 ma che ha nelle sue radici 15 anni di amore per la reggae music. Carlo e Ceskino iniziano ad organizzare le prime dance con il C'cazz Saund a Matera, montando casse casalinghe con un generatore in dancehall pirata, per poi contribuire negli anni a seguire al Consciousness Sound System.\n\nDal 2012/2013 collaborano con Kianka Town creando dapprima il collettivo “Rude Boy Be Wise”, diventato poi definitivamente Wicked and Wild promotion.\n\nPortano tra i tanti a Matera e dintorni artisti del calibro di U Brown, Rod Taylor, Mama Marjas, Murgia Connection, David “Steel Pulse” Hinds, Solo Banton, YT, Johnny Osbourne, Brusco e Mad Kid con Roots 'n' Stones, Jah Mason, Krikka Reggae, Terron Fabio, Heavy Hammer Sound, One Love Hi-Powa, Aba Shanti-I, Mr. Williamz, O'Zulù 99Posse, Awa Fall, Radikal Guru, Zakalicius, Fido Guido, Channel One Sound e King Shiloh.\n\nAmplificano anche l'area sound system dell'edizione 2025 del Meridional Reggae Reunion, l'Open Sound Fest 2025 al Castello di Miglionico, l'edizione 2025 del Conversano Vinyl Days e l'Ascolto festival 2026.\n\nSTILL ON THE ROAD, NO SLOGAN SOUND!",
+      "story_en": "Wicked and Wild Sound System is a music project that came to life in March 2024, but its roots hold 15 years of love for reggae music. Carlo and Ceskino started organising their first dances with C'cazz Saund in Matera, setting up home speakers with a generator in pirate dancehalls, and in the following years went on to contribute to Consciousness Sound System.\n\nSince 2012/2013 they have worked with Kianka Town, first creating the collective “Rude Boy Be Wise”, which then became Wicked and Wild promotion for good.\n\nAmong many others, they have brought to Matera and the surrounding area artists such as U Brown, Rod Taylor, Mama Marjas, Murgia Connection, David “Steel Pulse” Hinds, Solo Banton, YT, Johnny Osbourne, Brusco and Mad Kid with Roots 'n' Stones, Jah Mason, Krikka Reggae, Terron Fabio, Heavy Hammer Sound, One Love Hi-Powa, Aba Shanti-I, Mr. Williamz, O'Zulù 99Posse, Awa Fall, Radikal Guru, Zakalicius, Fido Guido, Channel One Sound and King Shiloh.\n\nThey also amplified the sound system area of the 2025 edition of Meridional Reggae Reunion, Open Sound Fest 2025 at the Castle of Miglionico, the 2025 edition of Conversano Vinyl Days and Ascolto festival 2026.\n\nSTILL ON THE ROAD, NO SLOGAN SOUND!",
       "instagram": "https://www.instagram.com/wicked_and_wild_sound_system/",
       "facebook": "",
       "lat": 40.6664,
-      "lon": 16.6044
+      "lon": 16.6044,
+      "photos": [
+        {
+          "src": "/img/c6e18809f25b.webp",
+          "credit": ""
+        }
+      ]
     },
     {
       "id": "mind-and-nature",
@@ -2292,6 +2298,20 @@
       "facebook": "",
       "lat": null,
       "lon": null
+    },
+    {
+      "id": "bass-revelation",
+      "name": "Bass Revelation",
+      "photo": "",
+      "city": "Zona Milano",
+      "region": "Lombardia",
+      "founded": 2015,
+      "story": "Progetto stanziato in Città del Messico dal 2015 con 8 scoops resident a Città del Messico e anche in Italia vicino Milano dal 2021 con 8 scoops attivi!",
+      "story_en": "A project based in Mexico City since 2015, with 8 resident scoops in Mexico City, and also active in Italy near Milan since 2021 with 8 scoops!",
+      "instagram": "",
+      "facebook": "",
+      "lat": 45.4642,
+      "lon": 9.19
     }
   ]
 }
