@@ -89,9 +89,12 @@ sounds.sort(key=lambda x: 0 if x.get('photo') else 1)
 # per ora i sound senza foto sono nascosti dal sito (restano in data/sounds.json e nel pannello):
 # per mostrarli di nuovo basta mettere HIDE_NO_PHOTO = False
 HIDE_NO_PHOTO = True
-hidden = [x for x in sounds if not x.get('photo')] if HIDE_NO_PHOTO else []
+# unica eccezione: sound visibili anche senza foto (scelta di Shaka)
+SHOW_WITHOUT_PHOTO = {'freedom'}
+visible = lambda x: x.get('photo') or x['id'] in SHOW_WITHOUT_PHOTO
+hidden = [x for x in sounds if not visible(x)] if HIDE_NO_PHOTO else []
 if hidden:
-    sounds = [x for x in sounds if x.get('photo')]
+    sounds = [x for x in sounds if visible(x)]
 BYID = {x['id']: x for x in sounds}
 BYNAME = {x['name'].lower(): x for x in sounds}
 find = lambda v: BYNAME.get(str(v).strip().lower()) or BYID.get(slug(v))
