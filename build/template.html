@@ -1985,6 +1985,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
       var social = '';
       if(s.instagram) social += '<a href="' + esc(s.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
       if(s.facebook) social += '<a href="' + esc(s.facebook) + '" target="_blank" rel="noopener">Facebook</a>';
+      if(s.bandcamp) social += '<a href="' + esc(s.bandcamp) + '" target="_blank" rel="noopener">Bandcamp</a>';
       return '<div class="map-popup-item">' +
         thumb +
         '<div>' +
@@ -2416,6 +2417,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     var social = [];
     if(s.instagram) social.push('<a class="btn btn-gold" href="' + esc(s.instagram) + '" target="_blank" rel="noreferrer">Instagram</a>');
     if(s.facebook) social.push('<a class="btn" href="' + esc(s.facebook) + '" target="_blank" rel="noreferrer">Facebook</a>');
+    if(s.bandcamp) social.push('<a class="btn" href="' + esc(s.bandcamp) + '" target="_blank" rel="noreferrer">Bandcamp</a>');
 
     var sName = nameKey(s.name);
     var diaryHits = Array.prototype.slice.call(document.querySelectorAll('[data-diary-card]')).filter(function(c){
