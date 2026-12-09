@@ -86,6 +86,12 @@ for x in sounds:
     x['story_en_l'] = paras(x.get('story_en'))
 # photo-first: sounds with a photo come before the ones still waiting for one (stable, keeps data order)
 sounds.sort(key=lambda x: 0 if x.get('photo') else 1)
+# per ora i sound senza foto sono nascosti dal sito (restano in data/sounds.json e nel pannello):
+# per mostrarli di nuovo basta mettere HIDE_NO_PHOTO = False
+HIDE_NO_PHOTO = True
+hidden = [x for x in sounds if not x.get('photo')] if HIDE_NO_PHOTO else []
+if hidden:
+    sounds = [x for x in sounds if x.get('photo')]
 BYID = {x['id']: x for x in sounds}
 BYNAME = {x['name'].lower(): x for x in sounds}
 find = lambda v: BYNAME.get(str(v).strip().lower()) or BYID.get(slug(v))
@@ -240,7 +246,7 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
       + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {BASE}/sitemap.xml\n')
 n_home = home_sounds.count('class="sq')
-print(f'built: {len(sounds)} sounds, {len(events)} events, {n_recent} recent, home grid {n_home}')
+print(f'built: {len(sounds)} sounds ({len(hidden)} without photo hidden), {len(events)} events, {n_recent} recent, home grid {n_home}')
 approx = [x['name'] for x in sounds if x.get('_approx')]
 if approx:
     print('position from region centre (add lat/lon in the panel for a precise pin):', ', '.join(approx))
