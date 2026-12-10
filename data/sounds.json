@@ -2375,6 +2375,20 @@
       "facebook": "https://www.facebook.com/Imilitantsoundsystem/",
       "lat": 40.3515,
       "lon": 18.175
+    },
+    {
+      "id": "ghetto-child",
+      "name": "Ghetto Child",
+      "photo": "",
+      "city": "Cutrofiano",
+      "region": "Puglia",
+      "founded": 1999,
+      "story": "",
+      "story_en": "",
+      "instagram": "",
+      "facebook": "",
+      "lat": 40.1262,
+      "lon": 18.2033
     }
   ]
 }
