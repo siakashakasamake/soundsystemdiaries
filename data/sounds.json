@@ -1777,7 +1777,7 @@
     {
       "id": "freedom",
       "name": "Freedom",
-      "photo": "",
+      "photo": "/img/a8477e9b4df1.webp",
       "city": "Belvedere Ostrense",
       "region": "Marche",
       "founded": 2014,
@@ -1786,7 +1786,13 @@
       "instagram": "https://www.instagram.com/freedom.sound.system/",
       "facebook": "",
       "lat": 43.58,
-      "lon": 13.166
+      "lon": 13.166,
+      "photos": [
+        {
+          "src": "/img/14c2009198c0.webp",
+          "credit": ""
+        }
+      ]
     },
     {
       "id": "90-degree-sound",
