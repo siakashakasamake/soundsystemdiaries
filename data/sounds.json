@@ -2361,6 +2361,20 @@
           "credit": ""
         }
       ]
+    },
+    {
+      "id": "i-militant",
+      "name": "I-MILITANT",
+      "photo": "",
+      "city": "Salento",
+      "region": "Puglia",
+      "founded": 1997,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/i_militantsoundsystem/",
+      "facebook": "https://www.facebook.com/Imilitantsoundsystem/",
+      "lat": 40.3515,
+      "lon": 18.175
     }
   ]
 }

@@ -173,8 +173,12 @@ events.sort(key=lambda e: e['iso'])
 def ev_card(e, home=False):
     title = e.get('title') or ''
     pic = img_url(e.get('flyer'), 900)
-    img = (f'<a class="evc-img" href="#events"><img src="{esc(pic)}" alt="{esc(title)}" loading="lazy"></a>' if home else
-           f'<button type="button" class="evc-img" data-flyer><img src="{esc(pic)}" alt="{esc(title)}" loading="lazy"></button>')
+    if not pic:  # no flyer yet: a dark SSD panel with the title instead of a broken image
+        noimg = f'<span class="evc-nf-k">Sound System Diaries</span><span class="evc-nf-t">{esc(title)}</span><span class="evc-nf-d">{e["it"]}</span>'
+        img = (f'<a class="evc-img evc-nf" href="#events">{noimg}</a>' if home else f'<div class="evc-img evc-nf">{noimg}</div>')
+    else:
+        img = (f'<a class="evc-img" href="#events"><img src="{esc(pic)}" alt="{esc(title)}" loading="lazy"></a>' if home else
+               f'<button type="button" class="evc-img" data-flyer><img src="{esc(pic)}" alt="{esc(title)}" loading="lazy"></button>')
     place = ', '.join(v for v in (e.get('city'), e.get('region')) if v)
     loc = (e.get('city') or '') + (' — ' + e['venue'] if e.get('venue') else '')
     lineup = e.get('lineup') or ''
