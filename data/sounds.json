@@ -423,7 +423,7 @@
     {
       "id": "mighty-roots",
       "name": "Mighty Roots",
-      "photo": "/img/1a744fa47d8a.webp",
+      "photo": "/img/e6ac478ac4f7.webp",
       "city": "Palermo",
       "region": "Sicilia",
       "founded": null,
@@ -2401,6 +2401,20 @@
       "facebook": "",
       "lat": 40.1262,
       "lon": 18.2033
+    },
+    {
+      "id": "mystic-revolution",
+      "name": "Mystic Revolution",
+      "photo": "/img/47b3e8f9572b.webp",
+      "city": "Tuglie",
+      "region": "Puglia",
+      "founded": null,
+      "story": "",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/mystic_revolution_sound_system/",
+      "facebook": "",
+      "lat": 40.0745,
+      "lon": 18.0985
     }
   ]
 }
