@@ -2051,6 +2051,24 @@
       "desc_en": "Jah Station Soundsystem & Mash Up Babylon at CSA Intifada with Hitman & Fiza: reggae, dub, soundsystem live exclusive session.",
       "lat": 41.9175,
       "lon": 12.5492
+    },
+    {
+      "id": "ev270701zsf",
+      "title": "Zion Station Festival 2027",
+      "date": "2027-07-01",
+      "time": "",
+      "city": "Gambulaga",
+      "region": "Emilia-Romagna",
+      "venue": "Zion Station Festival",
+      "address": "Gambulaga, Portomaggiore (FE)",
+      "lineup": "Dub · Roots · Culture · 1–4 luglio",
+      "entry": "",
+      "link": "",
+      "flyer": "/img/18ff9c305516.webp",
+      "desc_it": "Zion Station Festival, dub roots culture: quattro giorni dall'1 al 4 luglio a Gambulaga, in provincia di Ferrara.",
+      "desc_en": "Zion Station Festival, dub roots culture: four days from 1 to 4 July in Gambulaga, in the province of Ferrara.",
+      "lat": 44.737,
+      "lon": 11.847
     }
   ]
 }
