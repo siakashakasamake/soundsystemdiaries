@@ -210,6 +210,64 @@ t = (t.replace('__SOUNDS_DATA__', js(map_data))
       .replace('/*@EVENT_I18N*/', ev_i18n))
 assert '__SOUNDS_DATA__' not in t and '<!--@' not in t
 
+# ------------------------------------------------------------------ italian text already in the page
+# the template is written in English and the script switches it to Italian after loading:
+# write the Italian strings straight into the HTML so the page never flashes a different text
+def _js_block(src, start):
+    """text of the {...} block that opens at src[start] (strings are skipped)"""
+    depth, k, q = 0, start, None
+    while k < len(src):
+        ch = src[k]
+        if q:
+            if ch == '\\': k += 1
+            elif ch == q: q = None
+        elif ch in '\'"`': q = ch
+        elif ch == '{': depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0: return src[start:k + 1]
+        k += 1
+    return ''
+
+_PAIR = re.compile(r"""(['"])((?:\\.|(?!\1).)*?)\1\s*:\s*(['"])((?:\\.|(?!\3).)*?)\3""", re.S)
+def _unjs(v):
+    return re.sub(r'\\(u[0-9a-fA-F]{4}|.)', lambda m: chr(int(m.group(1)[1:], 16)) if m.group(1)[0] == 'u' and len(m.group(1)) == 5
+                  else {'n': '\n', 't': '\t'}.get(m.group(1), m.group(1)), v)
+
+def italian_strings(doc):
+    it = {}
+    i = doc.find('var I18N = {')
+    if i < 0: return it
+    obj = _js_block(doc, doc.find('{', i))
+    j = obj.find('\n    it:{')
+    blocks = [_js_block(obj, obj.find('{', j))] if j >= 0 else []
+    for m in re.finditer(r'Object\.assign\(I18N\.it,\s*', doc):
+        blocks.append(_js_block(doc, m.end()))
+    for b in blocks:
+        for m in _PAIR.finditer(b):
+            it[_unjs(m.group(2))] = _unjs(m.group(4))
+    return it
+
+def prerender_italian(doc):
+    it = italian_strings(doc)
+    if not it: return doc
+    def text(m):
+        key = m.group(3)
+        return m.group(1) + H.escape(it[key], quote=False) + m.group(5) if key in it else m.group(0)
+    doc = re.sub(r'(<([a-zA-Z0-9]+)\b[^>]*?\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(</\2>)', text, doc)
+    def attr(m):
+        tag = m.group(0)
+        spec = re.search(r'data-i18n-attr="([^":]+):([^"]+)"', tag)
+        if not spec or spec.group(2) not in it: return tag
+        name, val = spec.group(1), esc(it[spec.group(2)])
+        if re.search(r'\s' + re.escape(name) + r'="[^"]*"', tag):
+            return re.sub(r'(\s' + re.escape(name) + r'=")[^"]*(")', lambda x: x.group(1) + val + x.group(2), tag, count=1)
+        return tag[:-1].rstrip('/') + f' {name}="{val}">'
+    doc = re.sub(r'<[a-zA-Z][^<>]*\sdata-i18n-attr="[^"]*"[^<>]*>', attr, doc)
+    return re.sub(r'<html lang="[^"]*"', '<html lang="it"', doc, count=1)
+
+t = prerender_italian(t)
+
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 shutil.copytree(P('static'), OUT)
