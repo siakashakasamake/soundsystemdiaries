@@ -1567,16 +1567,23 @@
     {
       "id": "nameless",
       "name": "Nameless",
-      "photo": "/img/7839479d8f6b.webp",
+      "photo": "/img/33a8eb5438bb.webp",
       "city": "Cesena",
       "region": "Emilia-Romagna",
-      "founded": null,
-      "story": "",
-      "story_en": "",
-      "instagram": "",
-      "facebook": "",
+      "founded": 2001,
+      "story": "Nameless Soundsystem nasce nel 2001. Organizza numerosi eventi in Romagna, dalla spiaggia alle colline, con il proprio impianto piccolo a 3 vie, invita numerose crew italiane nelle yard locali e dalla Jamaica ospita Kandyman, suona in tutta la penisola e in numerosi c.s.i. fino alle dance illegali. Nel 2014 costruisce un nuovo soundsystem autocostruito con 2 scoop, nel breve tempo passa a 4 scoop a 4 vie, rigorosamente in analogico, con preampli Annihilator JTS, ampli Crest 9001-8001-7001-4801.\n\nNasce una nuova realtà in città nel 2012, il Nuff Nuff Club: si organizzano numerosi eventi ospitando tanti soundsystem e selector italiani, compreso da Londra Young Warrior, showcase con artisti di grosso calibro: Michael Rose, Echo Minott, Al Capone, Winston Francis ecc., che hanno cantato sull'impianto. Indimenticabili le giornate alla Rocca Malatestiana, dove si è ospitato Moa Anbessa, 48 Roots & Mighty Jah Observer, Kunta Kinte. Per 3 anni consecutivi si organizza il Reggae Bush Festival, ospitando dalla Francia Salomon Heritage e da U.K. Vibronics e numerosissime crew sul proprio sound. Nel 2023 ospita Vivian Jones al Circolo Psylab, oltre a Saah Karim, Solo Banton, Skaramucci, a Longiano Paolo Baldini and more… La crew è composta da Karim, Luigi Tune In, Filippo, Uncle D al microfono.",
+      "story_en": "Nameless Soundsystem was born in 2001. It organises many events in Romagna, from the beach to the hills, with its own small 3-way rig, invites many Italian crews to local yards and hosts Kandyman from Jamaica, plays all over the peninsula and in many social centres, all the way to illegal dances. In 2014 it builds a new self-built sound system with 2 scoops, and soon moves to 4 scoops, 4-way, strictly analogue, with an Annihilator JTS preamp and Crest 9001-8001-7001-4801 amps.\n\nIn 2012 a new venue is born in town, the Nuff Nuff Club: many events are organised there, hosting lots of Italian sound systems and selectors, including Young Warrior from London, and showcases with big-name artists who sang on the rig: Michael Rose, Echo Minott, Al Capone, Winston Francis and more. Unforgettable were the days at the Rocca Malatestiana, which hosted Moa Anbessa, 48 Roots & Mighty Jah Observer, Kunta Kinte. For 3 years in a row they organise the Reggae Bush Festival, hosting Salomon Heritage from France, Vibronics from the UK and many crews on their own sound. In 2023 they host Vivian Jones at Circolo Psylab, as well as Saah Karim, Solo Banton, Skaramucci, and Paolo Baldini in Longiano, and more… The crew is Karim, Luigi Tune In, Filippo, and Uncle D on the mic.",
+      "instagram": "https://www.instagram.com/namelessreggaesoundsystem/",
+      "facebook": "https://www.facebook.com/Namelessreggaesoundsystem",
       "lat": 44.139,
-      "lon": 12.243
+      "lon": 12.243,
+      "mixcloud": "https://www.mixcloud.com/NamelessReggae/",
+      "photos": [
+        {
+          "src": "/img/cb8635052e08.webp",
+          "credit": ""
+        }
+      ]
     },
     {
       "id": "buska",
