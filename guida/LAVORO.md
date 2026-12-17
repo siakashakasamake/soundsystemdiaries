@@ -86,6 +86,7 @@ Link scheda: `https://soundsystemdiaries.it/#sound/<id>` (id da `sounds.json`).
 - Lazio: Tikur, All Tribes, Radio Torre, Street Roots Hi Fi (avvisati della scheda), Skankin' Tree (foto arrivata, storia in attesa). Monkey Man non riceve DM → provare con un commento al post, Facebook o tramite Skankin' Tree.
 - Altri: Tanit (foto e storia in attesa), GreenWood (scheda con foto, manca la storia: messaggio scritto il 27/11, da confermare se inviato), Infiammati Dub ✅, Thunder of Jah Army (in attesa bio e foto), Black Lion ✅, No Identity ✅, Green Mountain Hi-Fi (avvisati della scheda), Nobada/Mina Maya (credito foto).
 - 11/12 (messaggi inviati da Shaka): Mystic Revolution (nuova scheda, chiesti storia e credito foto), Mighty Roots (nuova foto, chiesti storia e credito), Angel Dub (foto aggiunta, chiesti foto più grande, storia e credito), Double Spliff (chiesta la città), Infiammati Dub (grazie per la segnalazione di Angel Dub).
+- 17/12 (inviato da Shaka): Nameless ✅ (storia e foto arrivate dal modulo, scheda online, mandato il link).
 - Messaggi preparati, da confermare se inviati: Roots Reality Hi-Fi, Adriatic Sound, Gianpy, Heavy Hammer, Kooloometoo, South Rockers, Murjah Warriors (chiedere anche Altamura o Amsterdam), i 4 di Torino (Natural Mystic, Madò Che Crew, Vanchiglia, USV).
 
 **Lazio ancora da contattare (senza link nella scheda):** Baracca, Lion's Way, Farisan Hi-Fi, Dubble Track, Orange Beat, Tamrat, Villa Ada Sound.
