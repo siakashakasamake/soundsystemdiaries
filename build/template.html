@@ -17,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="it_IT">
-<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sound System Diaries — Il diario dei sound system italiani">
 <meta name="twitter:description" content="La mappa e il diario dei sound system italiani: Roots, Reggae, Dub e cultura sound system. Schede, storie, eventi e diari dalla dance.">
@@ -958,10 +957,7 @@
       <a href="#people" data-nav="people" data-i18n="nav.people">People</a>
       <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
       <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
-      <div class="lang-switch" data-lang-switch>
-        <button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button>
-      </div>
-    </nav>
+          </nav>
     <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
@@ -975,9 +971,6 @@
   <a href="#people" data-nav="people" data-i18n="nav.people">People</a>
   <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
   <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
-  <div class="lang-switch" data-lang-switch>
-    <button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button>
-  </div>
 </div>
 
 <main>
@@ -2072,10 +2065,8 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     'map.toevents':'Go to events','search.ph':'Search a sound or a city…','search.none':'No sound found','search.allRegions':'All regions'
   });
   var currentLang = 'it';
-  try {
-    var savedLang = localStorage.getItem('ssd_lang');
-    if (savedLang === 'it' || savedLang === 'en') currentLang = savedLang;
-  } catch(e) {}
+  // il sito è solo in italiano
+  try { localStorage.removeItem('ssd_lang'); } catch(e) {}
 
   function t(key){
     var dict = I18N[currentLang] || I18N.en;
@@ -2089,7 +2080,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
   }
 
   function applyLanguage(lang){
-    if(lang !== 'it' && lang !== 'en') lang = 'it';
+    lang = 'it';
     currentLang = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -2105,7 +2096,6 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     document.querySelectorAll('[data-lang-switch] button').forEach(function(b){
       b.classList.toggle('active', b.dataset.lang === lang);
     });
-    try { localStorage.setItem('ssd_lang', lang); } catch(e) {}
   }
 
   document.querySelectorAll('[data-lang-switch] button').forEach(function(b){
