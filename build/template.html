@@ -2201,6 +2201,20 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
   }
   setupTilt(document);
 
+  // ---- event flyers carry data-src: they get a real src only when visible near the screen,
+  // so hidden pages/cards never download (keeps phones and in-app browsers light) ----
+  (function(){
+    function load(i){ if(i.dataset.src){ i.src = i.dataset.src; i.removeAttribute('data-src'); } }
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); load(e.target); } });
+    }, {rootMargin: '800px 0px'}) : null;
+    function scan(root){ (root.querySelectorAll ? root : document).querySelectorAll('img[data-src]').forEach(function(i){ io ? io.observe(i) : load(i); }); }
+    scan(document);
+    if(io && 'MutationObserver' in window) new MutationObserver(function(ms){
+      ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType !== 1) return; if(n.matches('img[data-src]')) io.observe(n); else scan(n); }); });
+    }).observe(document.body, {childList: true, subtree: true});
+  })();
+
   // ---- tiny hash router: swaps which .page is visible, no server needed ----
   function pageFromHash(){
     var h = (location.hash || '').replace('#','').split('/')[0];
@@ -2443,7 +2457,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
       eventHits.map(function(c){
         var rimg = c.querySelector('img.real-photo') || c.querySelector('img');
         var rtitle = c.querySelector('h3').textContent;
-        return '<a class="related-card tilt" href="#events"><img loading="lazy" decoding="async" class="ph real-photo" src="' + (rimg ? rimg.getAttribute('src') : '') + '" alt="' + esc(rtitle) + '"><div class="grad"></div><span class="nm">' + esc(rtitle) + '</span></a>';
+        return '<a class="related-card tilt" href="#events"><img loading="lazy" decoding="async" class="ph real-photo" src="' + (rimg ? (rimg.getAttribute('src') || rimg.getAttribute('data-src')) : '') + '" alt="' + esc(rtitle) + '"><div class="grad"></div><span class="nm">' + esc(rtitle) + '</span></a>';
       }).join('') + '</div></div>' : '';
     var noExtra = (!diaryHits.length && !eventHits.length)
       ? '<p class="sound-no-extra" data-i18n="sounds.detail.moreSoon">More on this sound is coming soon.</p>' : '';
@@ -2834,7 +2848,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     document.addEventListener('click', function(e){
       var b = e.target.closest && e.target.closest('[data-flyer]'); if(!b) return;
       var lb = document.createElement('div'); lb.className = 'sd3-lightbox';
-      lb.innerHTML = '<img loading="lazy" decoding="async" src="' + b.querySelector('img').getAttribute('src') + '" alt=""><button type="button" aria-label="Chiudi">✕</button>';
+      lb.innerHTML = '<img loading="lazy" decoding="async" src="' + (b.querySelector('img').getAttribute('src') || b.querySelector('img').getAttribute('data-src')) + '" alt=""><button type="button" aria-label="Chiudi">✕</button>';
       lb.addEventListener('click', function(){ lb.remove(); document.body.style.overflow = ''; });
       document.body.appendChild(lb); document.body.style.overflow = 'hidden';
     });
@@ -2901,7 +2915,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
         var name = (e.card.querySelector('h3')||{}).textContent || '';
         var date = (e.card.querySelector('.event-date')||{}).textContent || '';
         var place = (e.card.querySelector('.place')||{}).textContent || e.city;
-        return '<div class="map-popup-item">' + (img ? '<img loading="lazy" decoding="async" class="thumb" src="' + img.getAttribute('src') + '" alt="">' : '') +
+        return '<div class="map-popup-item">' + (img ? '<img loading="lazy" decoding="async" class="thumb" src="' + (img.getAttribute('src') || img.getAttribute('data-src')) + '" alt="">' : '') +
           '<div><h5>' + esc(name) + '</h5><span class="yr">' + esc(date) + ' · ' + esc(place) + '</span>' +
           '<div style="margin-top:12px;"><a class="btn" style="padding:6px 12px;font-size:.65rem;" href="#events">' + esc(d['map.toevents']) + ' →</a></div></div></div>';
       }).join('');

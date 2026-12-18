@@ -177,8 +177,8 @@ def ev_card(e, home=False):
         noimg = f'<span class="evc-nf-k">Sound System Diaries</span><span class="evc-nf-t">{esc(title)}</span><span class="evc-nf-d">{e["it"]}</span>'
         img = (f'<a class="evc-img evc-nf" href="#events">{noimg}</a>' if home else f'<div class="evc-img evc-nf">{noimg}</div>')
     else:
-        img = (f'<a class="evc-img" href="#events"><img src="{esc(pic)}" alt="{esc(title)}" loading="lazy"></a>' if home else
-               f'<button type="button" class="evc-img" data-flyer><img src="{esc(pic)}" alt="{esc(title)}" loading="lazy"></button>')
+        img = (f'<a class="evc-img" href="#events"><img data-src="{esc(pic)}" alt="{esc(title)}" loading="lazy"></a>' if home else
+               f'<button type="button" class="evc-img" data-flyer><img data-src="{esc(pic)}" alt="{esc(title)}" loading="lazy"></button>')
     place = ', '.join(v for v in (e.get('city'), e.get('region')) if v)
     loc = (e.get('city') or '') + (' — ' + e['venue'] if e.get('venue') else '')
     lineup = e.get('lineup') or ''
@@ -286,6 +286,12 @@ def set_head(doc, title, desc, url, image):
     doc = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: '<link rel="canonical" href="' + url + '">', doc, count=1)
     return doc
 
+def start_on(doc, page):
+    """Deep-link pages open straight on their own section: otherwise the browser first paints
+    the home and starts downloading all its photos before the script switches page."""
+    doc = doc.replace('<section class="page active" data-page="home"', '<section class="page" data-page="home"', 1)
+    return doc.replace(f'<section class="page" data-page="{page}"', f'<section class="page active" data-page="{page}"', 1)
+
 def write(rel, doc):
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -303,12 +309,12 @@ for x in sounds:
     og = f'/og/{x["id"]}.jpg'
     image = BASE + og if os.path.exists(P('static', 'og', x['id'] + '.jpg')) else (BASE + img_url(x.get('photo'), 1200) if x.get('photo') else BASE + '/og-image.jpg')
     url = f'{BASE}/sound/{x["id"]}/'
-    write(f'sound/{x["id"]}/index.html', set_head(t, f'{x["name"]} — Sound System Diaries', desc, url, image))
+    write(f'sound/{x["id"]}/index.html', start_on(set_head(t, f'{x["name"]} — Sound System Diaries', desc, url, image), 'sound'))
     urls.append(url)
 for path, title, desc in (
         ('aggiungi', 'Aggiungi il tuo sound — Sound System Diaries', "Fai parte di un sound system italiano? Manda foto, storia e contatti: lo aggiungiamo al diario di Sound System Diaries."),
         ('aggiungi/evento', 'Aggiungi il tuo evento — Sound System Diaries', 'Organizzi una serata sound system? Mandaci il flyer con data, luogo e sound: la pubblichiamo nel calendario di Sound System Diaries.')):
-    write(f'{path}/index.html', set_head(t, title, desc, f'{BASE}/{path}/', BASE + '/og-image.jpg'))
+    write(f'{path}/index.html', start_on(set_head(t, title, desc, f'{BASE}/{path}/', BASE + '/og-image.jpg'), 'submit'))
     urls.append(f'{BASE}/{path}/')
 urls.append(BASE + '/privacy/')
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
