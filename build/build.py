@@ -122,14 +122,14 @@ for i, x in enumerate(sounds):
     ph = img_url(x.get('photo'))
     pic = (f'<img loading="lazy" decoding="async" class="ph real-photo" src="{esc(ph)}" alt="{esc(x["name"])}">' if ph
            else '<div class="ph pal-red"></div>')
-    sound_cards += f'''        <div data-sound-id="{x['id']}" class="sound-card tilt reveal{D[i % 6]}">
+    sound_cards += f'''        <a href="/sound/{x['id']}/" data-sound-id="{x['id']}" class="sound-card tilt reveal{D[i % 6]}">
           {pic}
           <div class="grad"></div><div class="tint"></div>
           <div class="sound-info">
             <p class="place">{esc(x['place'] or 'Italia')}</p>
             <h3>{esc(x['name'].upper())}</h3>
           </div>
-        </div>
+        </a>
 '''
 
 home = load('home.json')

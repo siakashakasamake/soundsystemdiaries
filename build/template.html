@@ -493,7 +493,7 @@
   .sound-grid{display:grid; grid-template-columns:1fr; gap:24px;}
   @media(min-width:640px){.sound-grid{grid-template-columns:1fr 1fr;}}
   @media(min-width:1024px){.sound-grid{grid-template-columns:repeat(4,1fr); gap:20px;}}
-  .sound-card{position:relative; aspect-ratio:1/1; overflow:hidden;}
+  .sound-card{position:relative; display:block; aspect-ratio:1/1; overflow:hidden; color:inherit; -webkit-tap-highlight-color:transparent;}
   .sound-card .grad{position:absolute; inset:0; background:linear-gradient(to top, var(--black), rgba(0,0,0,.3) 55%, transparent);}
   .sound-card .tint{position:absolute; inset:0; background:var(--red); opacity:0; mix-blend-mode:multiply; transition:opacity .5s;}
   .sound-card:hover .tint{opacity:.25;}
@@ -935,9 +935,9 @@
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="/vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet-gesture-handling.min.css">
-<script src="/vendor/leaflet/leaflet.js"></script>
-<script src="/vendor/leaflet/leaflet.markercluster.js"></script>
-<script src="/vendor/leaflet/leaflet-gesture-handling.min.js"></script>
+<script defer src="/vendor/leaflet/leaflet.js"></script>
+<script defer src="/vendor/leaflet/leaflet.markercluster.js"></script>
+<script defer src="/vendor/leaflet/leaflet-gesture-handling.min.js"></script>
 </head>
 <body>
 
@@ -1912,7 +1912,8 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
   function getMap(id){
     if(MAPS[id]) return MAPS[id];
     var el = document.getElementById(id);
-    if(!el || typeof L === 'undefined') return null;
+    if(!el || typeof L === 'undefined' || !L.markerClusterGroup) return null;
+    try {
     var map = L.map(el, {gestureHandling:true, minZoom:5, maxZoom:18, zoomSnap:0.5, worldCopyJump:false, maxBounds:[[33,0],[50,25]], maxBoundsViscosity:0.8});
     map.fitBounds(ITALY_BOUNDS);
     var sat = L.layerGroup([
@@ -1933,6 +1934,7 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     if(window.ResizeObserver){ new ResizeObserver(function(){ map.invalidateSize(); if(!touched && el.offsetWidth) map.fitBounds(ITALY_BOUNDS); }).observe(el); }
     MAPS[id] = o;
     return o;
+    } catch(err){ return null; }
   }
 
   function renderMap(data, svgId, pinsId){
@@ -2561,9 +2563,8 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     document.querySelectorAll('.sound-card[data-sound-id]').forEach(function(card){
       if(card.dataset.wired) return;
       card.dataset.wired = '1';
-      card.setAttribute('role', 'link');
-      card.setAttribute('tabindex', '0');
-      card.addEventListener('click', function(){ location.hash = '#sound/' + card.dataset.soundId; });
+      if(card.tagName !== 'A'){ card.setAttribute('role', 'link'); card.setAttribute('tabindex', '0'); }
+      card.addEventListener('click', function(e){ e.preventDefault(); location.hash = '#sound/' + card.dataset.soundId; });
       card.addEventListener('keydown', function(e){
         if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); location.hash = '#sound/' + card.dataset.soundId; }
       });
@@ -2746,9 +2747,13 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     if(catEl && !catEl.dataset.wired){ catEl.dataset.wired = '1'; catEl.addEventListener('change', applyPeopleFilter); }
   }
 
-  renderMap(SOUNDS_MAP_DATA);
-  renderMap(SOUNDS_MAP_DATA, 'homeItalySvg', 'homeMapPins');
-  setupSoundsMapUI();
+  // le mappe partono solo quando Leaflet è caricato; se un file della mappa non arriva, il resto del sito funziona lo stesso
+  var MAP_LATE = [];
+  function initMaps(){
+    [function(){ renderMap(SOUNDS_MAP_DATA); }, function(){ renderMap(SOUNDS_MAP_DATA, 'homeItalySvg', 'homeMapPins'); }].concat(MAP_LATE)
+      .forEach(function(f){ try { f(); } catch(e){} });
+  }
+  try { setupSoundsMapUI(); } catch(e){}
 
 
   (function(){
@@ -2943,8 +2948,8 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
         });
       });
     }
-    wireType('homeMapType', 'homeMapPins', 'homeMapEmpty');
-    wireType('soundsMapType', 'mapPins', null);
+    MAP_LATE.push(function(){ wireType('homeMapType', 'homeMapPins', 'homeMapEmpty'); });
+    MAP_LATE.push(function(){ wireType('soundsMapType', 'mapPins', null); });
 
     // (5) search sounds by name or city
     var inp = document.getElementById('soundSearch');
@@ -2978,16 +2983,11 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     }
   })();
   wireSoundCardLinks();
-  renderEventsMonthView();
-  renderEventsWeekView();
-  setupEventsViewToggle();
-  setupEventSubmitModal();
-  populateDiariesFilterOptions();
-  wireDiariesFilters();
-  populateEventsFilterOptions();
-  wireEventsFilters();
-  wirePeopleFilter();
-  applyLanguage(currentLang);
+  if(typeof L !== 'undefined') initMaps(); else document.addEventListener('DOMContentLoaded', initMaps);
+  // ogni pezzo parte da solo: se uno sbaglia, gli altri e il router funzionano lo stesso
+  [renderEventsMonthView, renderEventsWeekView, setupEventsViewToggle, setupEventSubmitModal,
+   populateDiariesFilterOptions, wireDiariesFilters, populateEventsFilterOptions, wireEventsFilters,
+   wirePeopleFilter, function(){ applyLanguage(currentLang); }].forEach(function(f){ try { f(); } catch(e){} });
   route();
 </script>
 
