@@ -1874,6 +1874,8 @@
   }
 
 var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
+// sound ancora senza foto: non sono in elenco, ma il loro link mostra un messaggio invece di un errore
+var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -2405,7 +2407,9 @@ var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
     var s = SOUNDS_MAP_DATA.filter(function(x){ return x.id === id; })[0];
     var card = document.querySelector('.sound-card[data-sound-id="' + id + '"]');
     if(!s || !card){
-      el.innerHTML = '<p class="diary-desc">' + esc(t('sounds.detail.notfound')) + '</p>';
+      var hn = (typeof HIDDEN_SOUNDS === 'object' && HIDDEN_SOUNDS[id]) || '';
+      var msg = hn ? (hn + ': la scheda è in preparazione e arriverà presto nel diario.') : t('sounds.detail.notfound');
+      el.innerHTML = '<div style="padding:48px 0;text-align:center"><p class="diary-desc" style="margin-bottom:24px">' + esc(msg) + '</p><a class="btn btn-gold" href="#sounds">' + esc(t('sounds.detail.back')) + '</a></div>';
       return;
     }
     var imgEl = card.querySelector('img.real-photo');

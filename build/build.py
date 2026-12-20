@@ -200,6 +200,7 @@ ev_i18n = ('Object.assign(I18N.it, ' + json.dumps({f'ev-{e["id"]}.fdate': e['it'
 t = open(P('build', 'template.html'), encoding='utf-8').read()
 js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 t = (t.replace('__SOUNDS_DATA__', js(map_data))
+      .replace('__HIDDEN_SOUNDS__', js({x['id']: x['name'] for x in hidden}))
       .replace('__STORY_EN__', js(story_en))
       .replace('<!--@SOUND_CARDS-->', sound_cards)
       .replace('<!--@HOME_SOUNDS-->', home_sounds)
@@ -311,6 +312,11 @@ for x in sounds:
     url = f'{BASE}/sound/{x["id"]}/'
     write(f'sound/{x["id"]}/index.html', start_on(set_head(t, f'{x["name"]} — Sound System Diaries', desc, url, image), 'sound'))
     urls.append(url)
+# i sound nascosti (senza foto) hanno comunque la loro pagina: chi apre un link vecchio vede un messaggio, non un errore
+for x in hidden:
+    write(f'sound/{x["id"]}/index.html', start_on(set_head(t, f'{x["name"]} — Sound System Diaries', f'{x["name"]}: la scheda nel diario dei sound system italiani arriverà presto.', f'{BASE}/sound/{x["id"]}/', BASE + '/og-image.jpg'), 'sound'))
+# pagina per gli indirizzi sbagliati: mostra il sito invece della pagina di errore di Netlify
+write('404.html', t)
 for path, title, desc in (
         ('aggiungi', 'Aggiungi il tuo sound — Sound System Diaries', "Fai parte di un sound system italiano? Manda foto, storia e contatti: lo aggiungiamo al diario di Sound System Diaries."),
         ('aggiungi/evento', 'Aggiungi il tuo evento — Sound System Diaries', 'Organizzi una serata sound system? Mandaci il flyer con data, luogo e sound: la pubblichiamo nel calendario di Sound System Diaries.')):
