@@ -2339,6 +2339,24 @@
       "desc_en": "",
       "lat": 44.4949,
       "lon": 11.3426
+    },
+    {
+      "id": "ev270109bb",
+      "title": "Babylon Burning #3",
+      "date": "2027-01-09",
+      "time": "21:00",
+      "city": "Roma",
+      "region": "Lazio",
+      "venue": "Communia",
+      "address": "Via dello Scalo di San Lorenzo 33, Roma",
+      "lineup": "Linea di Massa · Mystic Revolution",
+      "entry": "5 €",
+      "link": "",
+      "flyer": "/img/52774aad8bdf.webp",
+      "desc_it": "Sabato 9 gennaio a Communia, Scalo San Lorenzo 33: Babylon Burning #3, roots, reggae e dub. Special guest LDM – Lion Dub Master Linea di Massa, con Mystic Revolution Sound System installed. Proiezione del documentario Long Side, sulla scena sound system dub italiana. Dalle 21:00 alle 2:30.",
+      "desc_en": "",
+      "lat": 41.8975,
+      "lon": 12.516
     }
   ]
 }
