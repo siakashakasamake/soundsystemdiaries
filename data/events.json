@@ -2384,10 +2384,10 @@
       "region": "Marche",
       "venue": "Circolo Dong",
       "address": "Piazzale Mercurio, Piediripa (MC)",
-      "lineup": "Caligula Sound · Jah Maquis · Nathan Selector · Bass Unity Sound System: Strada · Nicolini (live) · Nodef · Tinosan · TMT",
+      "lineup": "Caligula Sound · Jah Maquis · Nathan Selector · Bass Unity: Strada · Nicolini (live) · Nodef · Tinosan · TMT",
       "entry": "Ingresso riservato ai soli soci",
       "flyer": "/img/a3c0075c251e.webp",
-      "desc_it": "Sabato 26 dicembre al Circolo Dong: Bass Unity & Borgofuturo. Dalle 19:00 Caligula Sound System e food truck de \"Il Salto\", con Caligula Sound, Jah Maquis e Nathan Selector. Dalle 22:00 Bass Unity Sound System con Strada, Nicolini live, Nodef, Tinosan e TMT.",
+      "desc_it": "Sabato 26 dicembre al Circolo Dong: Bass Unity & Borgofuturo. Dalle 19:00 Caligula Sound e food truck de \"Il Salto\", con Caligula Sound, Jah Maquis e Nathan Selector. Dalle 22:00 Bass Unity con Strada, Nicolini live, Nodef, Tinosan e TMT.",
       "lat": 43.2765,
       "lon": 13.433,
       "desc_en": ""
@@ -2442,6 +2442,40 @@
       "lat": 44.1205,
       "lon": 12.212,
       "desc_en": ""
+    },
+    {
+      "id": "ev261226gat",
+      "title": "Gathering Dance · Dub Advertisement",
+      "date": "2026-12-26",
+      "time": "22:30",
+      "city": "Firenze",
+      "region": "Toscana",
+      "venue": "CDP-pueblo",
+      "address": "Via della Sassaiola 101, Firenze",
+      "lineup": "Give A Try",
+      "entry": "",
+      "flyer": "/img/d6b5128f1d45.webp",
+      "desc_it": "Sabato 26 dicembre al CDP-pueblo, Via della Sassaiola 101: Gathering Dance, powered by Give A Try. Dalle 22:30 till late.",
+      "desc_en": "",
+      "lat": 43.7985,
+      "lon": 11.2185
+    },
+    {
+      "id": "ev270116rs",
+      "title": "Rise & Shine feat Galas · Blackboard Jungle",
+      "date": "2027-01-16",
+      "time": "",
+      "city": "Bologna",
+      "region": "Emilia-Romagna",
+      "venue": "Sottotetto Soundclub",
+      "address": "Via Viadagola 16, Bologna",
+      "lineup": "Rise & Shine feat Galas · Blackboard Jungle (from France)",
+      "entry": "",
+      "flyer": "/img/a0dc1aa81939.webp",
+      "desc_it": "Sabato 16 gennaio al Sottotetto Soundclub: Rise & Shine feat Galas ospita direttamente dalla Francia Blackboard Jungle.",
+      "desc_en": "",
+      "lat": 44.542,
+      "lon": 11.411
     }
   ]
 }
