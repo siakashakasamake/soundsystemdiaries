@@ -554,7 +554,7 @@
   /* ===================== PEOPLE (page) ===================== */
   .people-grid{display:grid; grid-template-columns:repeat(2,1fr); grid-auto-rows:180px; gap:12px;}
   @media(min-width:768px){.people-grid{grid-template-columns:repeat(3,1fr); grid-auto-rows:220px; gap:16px;}}
-  @media(max-width:360px){.btn{max-width:100%; white-space:normal; text-align:center;}}
+  @media(max-width:360px){html body a.btn, html body button.btn{max-width:100%; white-space:normal !important; text-align:center; letter-spacing:.06em; padding-left:12px; padding-right:12px;}}
   @media(min-width:1024px){.people-grid{grid-auto-rows:440px;} .people-grid .ph{object-position:center 20%;}}
   .people-card{position:relative; overflow:hidden;}
   .people-card.tall{grid-row:span 2;}
