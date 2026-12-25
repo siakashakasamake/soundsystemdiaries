@@ -37,7 +37,7 @@ def scheda(x, eventi, diari, foto, grow):
         coda = f' <span>· {esc(x["region"])}</span>' if x['city'] and x['region'] else ('' if x['city'] else ' <span>· Zona indicativa nella regione</span>')
         dove = (f'<div class="sd3-card sd3-loc"><h3><span class="ic">{PIN}</span>Dove</h3><div class="sd3-map"><svg viewBox="0 0 600 706.9">{ITALIA}{segno}</svg></div>'
                 f'<div class="sd3-locname">{esc(x["city"] or x["region"])}{coda}</div></div>')
-    luogo = ', '.join(v for v in (x['city'], x['region'], 'Italia' if x['region'] else '') if v)
+    luogo = ', '.join(v for v in (x['city'], x['region'], 'Italia' if x['region'] else '') if v) or 'Italia'
     social = ''.join(f'<a class="sd3-btn" href="{esc(x[k])}" target="_blank" rel="noreferrer">{n}</a>'
                      for k, n in (('instagram', 'Instagram'), ('facebook', 'Facebook'), ('bandcamp', 'Bandcamp'), ('mixcloud', 'Mixcloud')) if x.get(k))
     pics = []
