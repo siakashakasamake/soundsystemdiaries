@@ -123,3 +123,10 @@ Link scheda: `https://soundsystemdiaries.it/#sound/<id>` (id da `sounds.json`).
 - Liguria (1): Altavia
 
 **Senza Instagram né Facebook nella scheda (27):** Culture Keeper Hi-Fi (Sicilia), Elefant HiFi (Veneto), Blue Shepherd (Veneto), Jahlead (Abruzzo), NegusaTribe Hi Fi (Puglia), Druidiscos (Piemonte), Bassi Gradassi (Veneto), Baracca (Lazio), Lion's Way (Lazio), Farisan Hi-Fi (Lazio), Dubble Track (Lazio), Orange Beat (Lazio), Sunweed (Campania), Kunta Kinte (Marche), Nameless (Emilia-Romagna), Buska (Toscana), Joker Smoker (Toscana), Makinda Hi-Fi (Piemonte), RadioFontani (Trentino-Alto Adige), Tiburzi (Toscana), Tamrat (Lazio), Villa Ada Sound (Lazio), Freedom (Marche), 90 Degree Sound (Sicilia), Low Frequency Embassy (Piemonte), Froggy (Piemonte), Afreekan Children (Piemonte)
+
+## Sito leggero (25 dicembre 2026)
+- Ogni scheda è una **pagina vera** (`/sound/<id>/`), scritta da `build/scheda.py` + `build/sound.js`: si legge anche senza script. I link vecchi `#sound/<id>` portano lì.
+- **Mai mettere `.reveal` con una soglia su blocchi lunghi**: era il motivo delle schede vuote sui telefoni piccoli.
+- Foto leggere in `static/t/` : dopo aver aggiunto foto lanciare `python3 build/miniature.py` (serve Pillow). Se ci si dimentica il sito funziona lo stesso, con la foto grande.
+- Stile e script finiscono in `/assets/` con l'impronta nel nome. Gli eventi passati stanno in `eventi-passati.html`, scaricato solo da chi apre l'elenco. La mappa si scarica quando ci si avvicina.
+- Prove da fare prima di pubblicare: tutte le schede su schermo **375x520** (iPhone piccolo dentro Instagram), non solo su telefoni grandi.

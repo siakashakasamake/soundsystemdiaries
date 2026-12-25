@@ -42,7 +42,7 @@
 @font-face {
   font-family: 'Archivo';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-stretch: 100%;
   font-display: swap;
   src: url(/fonts/Archivo-400-594978.woff2) format('woff2');
@@ -51,64 +51,10 @@
 @font-face {
   font-family: 'Archivo';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-stretch: 100%;
   font-display: swap;
   src: url(/fonts/Archivo-400-2d6953.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/Archivo-500-594978.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/Archivo-500-2d6953.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/Archivo-600-594978.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/Archivo-600-2d6953.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/Archivo-700-594978.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/Archivo-700-2d6953.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -150,8 +96,8 @@
   font-display: swap;
   src: url(/fonts/SpaceMono-700-e3882d.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}</style>
-<style>
+}
+
   :root{
     /* Sampled directly from the Sound System Diaries logo — no hues outside this set are used anywhere on the page.
        --black/--ink are the dark "bookend" surfaces (hero, marquee, footer, instagram block).
@@ -280,8 +226,10 @@
   .ph.real-photo::before{display:none;}
 
   /* --- reveal on scroll --- */
-  .reveal{opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);}
-  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  /* nascosto solo se lo script è partito davvero (classe js): altrimenti il contenuto si vede sempre */
+  .js .reveal{opacity:0; transform:translateY(28px);}
+  .reveal{ transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);}
+  .js .reveal.is-visible{opacity:1; transform:translateY(0);}
   .reveal.d1{transition-delay:.08s;}
   .reveal.d2{transition-delay:.16s;}
   .reveal.d3{transition-delay:.24s;}
@@ -932,14 +880,13 @@
   .hs-diaries > .teaser-card{border-radius:18px;overflow:hidden}
   @media(min-width:768px){.hs-track > *{flex-basis:300px}}
 </style>
+<script>(function(){var d=document.documentElement,w=window;d.className+=' js';
+w.ssdSenzaScript=function(){d.className=d.className.replace(/\bjs\b/,'');};
+setTimeout(function(){if(!w.SSD_OK)w.ssdSenzaScript();},4000);
+// i link vecchi #sound/nome portano alla pagina vera della scheda
+var h=location.hash.match(/^#sound\/([a-z0-9-]+)/);if(h)location.replace('/sound/'+h[1]+'/');})();</script>
 <script>(function(){var p=location.pathname;if(!location.hash){if(/^\/aggiungi\/evento\/?$/.test(p))history.replaceState(null,'',p+'#submit/event');else if(/^\/aggiungi\/?$/.test(p))history.replaceState(null,'',p+'#submit');}})();</script>
-<script>(function(){var m=location.pathname.match(/^\/sound\/([a-z0-9-]+)\/?$/);if(m&&!location.hash){history.replaceState(null,'',location.pathname+'#sound/'+m[1]);}})();</script>
-<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/vendor/leaflet/MarkerCluster.css">
-<link rel="stylesheet" href="/vendor/leaflet/leaflet-gesture-handling.min.css">
-<script defer src="/vendor/leaflet/leaflet.js"></script>
-<script defer src="/vendor/leaflet/leaflet.markercluster.js"></script>
-<script defer src="/vendor/leaflet/leaflet-gesture-handling.min.js"></script>
+<!--@ASSETS-->
 </head>
 <body>
 
@@ -1214,7 +1161,7 @@
           <h3 class="diary-title">LOWLAND FESTIVAL 2026</h3>
           <p class="diary-meta date" data-i18n="diary1.dateLabel">10–12 September 2026</p>
           <p class="diary-meta loc" data-i18n="diary1.loc">Netherlands</p>
-          <p class="diary-meta artists"><a href="#sound/bababoom" class="xref">Bababoom HiFi</a> · Galas · Jules I</p>
+          <p class="diary-meta artists"><a href="/sound/bababoom/" class="xref">Bababoom HiFi</a> · Galas · Jules I</p>
           <p class="diary-desc" data-i18n="diary1.desc">Heavy bass, an open field and a night that never ends. A photo diary from the dance floor, among selectors, operators and the crowd that holds it all together.</p>
           <a class="btn diary-toggle" href="#diary/lowland-festival-2026"><span data-i18n="diaries.viewDiary">View Diary</span> <span>→</span></a>
           <div class="diary-gallery" hidden>
@@ -1272,15 +1219,6 @@
       </article>
 
       <p class="filters-empty is-hidden" id="diariesEmptyState" data-i18n="filters.empty">Nothing matches these filters.</p>
-    </div>
-  </section>
-
-  
-  <section class="page" data-page="sound">
-    <div class="page-banner"></div>
-    <div class="container page-head">
-      <a href="#sounds" class="back-link"><span>←</span> <span data-i18n="sounds.detail.back">All Sounds</span></a>
-      <div id="soundDetailContent"></div>
     </div>
   </section>
 
@@ -1424,7 +1362,7 @@
       <div class="about-grid">
         <div class="about-photo-col reveal">
           <div class="about-photo stamp-border tilt">
-            <img loading="lazy" decoding="async" class="ph real-photo" src="/img/2fb4b161776b.webp" alt="Siaka in front of Roar Sound System">
+            <img loading="lazy" decoding="async" class="ph real-photo" src="/img/2fb4b161776b.webp" alt="Siaka davanti a Roar">
           </div>
           <div class="tape"><span data-i18n="about.tape">est. dance floor</span></div>
         </div>
@@ -1602,8 +1540,7 @@
 </footer>
 
 <script>
-  var STORY_EN = __STORY_EN__;
-  var PAGES = ['submit','home','sounds','sound','diaries','diary','events','about','people','contact'];
+  var PAGES = ['submit','home','sounds','diaries','diary','events','about','people','contact'];
   function normText(s){ return String(s == null ? '' : s).toLowerCase(); }
   function nameKey(s){ return normText(s).trim().replace(/\s*(sound\s*system|soundsystem)$/, ''); }
   function uniqueSorted(arr){
@@ -1612,16 +1549,6 @@
     return out.sort();
   }
   var TITLES = {
-    en:{
-      submit:'Add your sound — Sound System Diaries',
-      home:'Sound System Diaries — A visual diary of Sound System culture',
-      about:'About — Sound System Diaries',
-      diaries:'The Diaries — Sound System Diaries',
-      events:'Events — Sound System Diaries',
-      sounds:'The Sounds — Sound System Diaries',
-      people:'The People — Sound System Diaries',
-      contact:'Contact — Sound System Diaries'
-    },
     it:{
       submit:'Aggiungi il tuo sound — Sound System Diaries',
       home:'Sound System Diaries — Un diario visivo della cultura Sound System',
@@ -1632,89 +1559,10 @@
       people:'Le Persone — Sound System Diaries',
       contact:'Contatti — Sound System Diaries'
     },
-    es:{
-      home:'Sound System Diaries — Un diario visual de la cultura Sound System',
-      about:'Sobre Mí — Sound System Diaries',
-      diaries:'Los Diarios — Sound System Diaries',
-      events:'Eventos — Sound System Diaries',
-      sounds:'Los Sonidos — Sound System Diaries',
-      people:'Las Personas — Sound System Diaries',
-      contact:'Contacto — Sound System Diaries'
-    }
   };
 
   // ===================== I18N (EN default · IT · ES) =====================
   var I18N = {
-    en:{
-      'nav.home':'Home','home.map.eyebrow':'The Diary','home.map.heading':'The map of Italian sound systems','home.map.hint':'Tap a pin to discover the sound','nav.about':'About','nav.diaries':'Diaries','nav.events':'Events','nav.sounds':'Sounds','nav.people':'People','nav.contact':'Contact',
-      'hero.eyebrow':'A Sound System Culture Diary','hero.tag':'Music · People · Culture · Memories','hero.script':'A visual diary of Roots, Reggae, Dub and Sound System culture.','hero.cta.diaries':'Explore The Diary','hero.cta.propose':'Propose A Sound',
-      'marquee.culture':'Culture',
-      'about.teaser.eyebrow':"Who's behind this",'about.teaser.heading':"I'M SHAKA.",
-      'about.teaser.body':"Sound System Diaries was born from a simple passion: for Roots, Reggae Dub and Sound System culture.",
-      'about.teaser.cta':'Read My Story',
-      'diaries.teaser.eyebrow':'The Diaries','diaries.teaser.heading':'Moments Worth Remembering','diaries.teaser.cta':'View All Diaries',
-      'events.teaser.eyebrow':'Events','events.teaser.heading':"What's Coming Up",'events.teaser.cta':'View All Events',
-      'diaries.watchTag':'▶ Watch',
-      'diaries.watchAria1':'Watch on Instagram — Lowland Festival 2026',
-      'sounds.teaser.eyebrow':'The Sounds','sounds.teaser.heading':'Every Sound Has A Story','sounds.teaser.cta':'Explore The Sounds',
-      'people.teaser.eyebrow':'The People','people.teaser.heading':'Faces Of The Culture','people.teaser.cta':'Meet The People',
-      'contact.teaser.eyebrow':'Got A Sound?','contact.teaser.heading':"Let's Add Your Story To The Diary",'contact.teaser.cta':'Get In Touch',
-      'about.tape':'est. dance floor',
-      'about.page.eyebrow':'04 — About','about.page.imtag':"I'M",
-      'about.page.p1':"Sound System Diaries was born from my passion for music: for Roots, Reggae Dub and Sound System culture.",
-      'about.page.p2':"I go to the dances, and I try to capture everything that's often hard to put into words: the vibrations, the energy of the sound, the people, the connections and those moments that make every session special.",
-      'about.page.p3':"I don't want to tell this culture from the outside. I want to live it, know it, document it and share it.",
-      'about.page.p4':"Every video, every photo and every moment I collect is a small fragment of a journey I'm living personally, sound after sound.",
-      'about.page.p5':'Sound System Diaries is my way of giving value to these moments, discovering new sounds, meeting new people and continuing to learn from a culture that inspires me deeply.',
-      'about.page.p6':"This is what's behind Sound System Diaries.",
-      'about.page.final':'Not just images. Not just music. But experiences, people, vibrations and moments worth remembering.',
-      'about.journey.label':'The Journey So Far',
-      'diaries.page.eyebrow':'02 — The Diaries','diaries.page.heading':'THE DIARIES','diaries.page.tag':'Moments worth remembering.',
-      'diary1.dateLabel':'10–12 September 2026','diary1.loc':'Netherlands','diary1.desc':'Heavy bass, an open field and a night that never ends. A photo diary from the dance floor, among selectors, operators and the crowd that holds it all together.',
-      'diaries.watchAria2':'Watch on Instagram — Reno Splash Festival 2026',
-      'diary2.dateLabel':'11–12 July 2026','diary2.loc':'Bologna, IT','diary2.desc':'Two nights at Officina Bistrot, between heavyweight vocalists and dub selections straight from the mixing desk.',
-      'diaries.watchOnIG':'▶ Watch on Instagram','diaries.viewDiary':'View Diary','diaries.closeDiary':'Close Diary',
-      'diaries.galleryVideoNote':'Tap a clip to watch it on Instagram.',
-      'diary1.video.galas':'Watch on Instagram — Galas @ Lowland Festival 2026',
-      'diary1.video.bababoom':'Watch on Instagram — Bababoom HiFi @ Lowland Festival 2026',
-      'diary1.video.jules':'Watch on Instagram — Jules I @ Lowland Festival 2026',
-      'diary1.video.worldinapressure':'Watch on Instagram — Bababoom Hi-Fi @ Lowland Festival 2026',
-      'diary2.video.juniorkelly':'Watch on Instagram — Junior Kelly @ Reno Splash Festival 2026',
-      'diary2.video.drdubwiser':'Watch on Instagram — Dr Dubwiser @ Reno Splash Festival 2026',
-      'diary2.video.princealla':'Watch on Instagram — Prince Alla @ Reno Splash Festival 2026',
-      'events.page.eyebrow':'03 — Events','events.page.heading':'EVENTS','events.page.tag':"What's coming up next.",
-      'event14.date':'16 OCT','event14.location':'Venafro (IS) — Monkeys Bar','event14.name':'BREDDA ITAL — DUB REGGAE SELECTION','event14.sounds':'Bredda Ital','event14.desc':'Dub reggae selection, starting at 10pm.',
-      'event15.date':'16 OCT','event15.location':'Como — Arci Joshua Blues Club','event15.name':'HOPE INA DE YARD','event15.sounds':'Rising Hope Sound System · Monza Ina De Yard','event15.desc':'A reggae and dancehall music night with Vito War — "the Italian reggae godfather" — presented by Rising Hope Sound System and Monza Ina De Yard. Artistic contribution €5, ARCI membership required, doors 9:30pm.',
-      'event16.date':'16 OCT','event16.location':'Bologna — Officina Bistrot (DUMBO), Via Camillo Casarini 19','event16.name':'FLYAH BACK — LA DANCEHALL COME UNA VOLTA','event16.sounds':'Roots Balera · Jitsu Ken Tai','event16.desc':'Reggae, dancehall and hip hop from 7pm to 3am. Free entry, no membership required.',
-      'event13.date':'17 OCT','event13.location':'Recanati (MC) — Spaziotempo','event13.name':'DUB ROOM VOL. 2','event13.sounds':'Doublespliff · Mannaroman · Zizze','event13.desc':'Doublespliff ft Mannaroman and Zizze — ARCI members only.',
-      'event12.date':'17 OCT','event12.location':'Roma — CSA Intifada, Via di Casal Brucciato 15','event12.name':'MOA ANBESSA — FULL CREW IN SESSION','event12.sounds':'Jah Station Soundsystem','event12.desc':'Moa Anbessa, full crew in session, amplified by Jah Station Soundsystem. Early vibes by Mash Up Babylon.',
-      'event8.date':'24 OCT','event8.location':'Romola (FI) — Piazza Aiaccia, 1','event8.name':'DUB NIGHT WITH JAH STATION','event8.sounds':'Meet: Trail Foundation · Romola Soundsystem','event8.desc':'From 6pm to 2am — 3 sounds, 1 yard. Entry with ARCI card.',
-      'event11.date':'07 NOV','event11.location':'Presicce-Acquarica (LE) — Suoni Unione Kultura Arte','event11.name':'DUBWISE ROOM — ORIGINAL SALENTO DUB CLUB','event11.sounds':'Bababoom HiFi · Earthikal Towa Sound System','event11.desc':'Bababoom HiFi — Original Roots Defender from Naples — and Earthikal Towa Sound System, special guest Brisco. Members only, online registration via QR code.',
-      'events.more':'More events joining the diary soon',
-      'sounds.page.eyebrow':'01 — The Sounds','sounds.page.heading':'THE SOUNDS','sounds.page.tag':'Every sound has a story.','sounds.detail.back':'All Sounds','sounds.detail.notfound':"This sound system couldn't be found.",'sounds.detail.inDiaries':'Featured In These Diaries','sounds.detail.inEvents':'Playing At These Events','sounds.detail.moreSoon':'More on this sound is coming soon.',
-      'sound.addCity':'— add city —','sound.italy':'Italy',
-            'sounds.more':'More sounds joining the diary soon',
-      'sounds.view.grid':'Grid','sounds.view.map':'Map',
-      'sounds.map.unlocated':'+{n} sound systems still waiting for a city — add it from the admin panel',
-      'sounds.map.tbd':'','sounds.map.open':'View page','sounds.map.since':'Since','sounds.map.yes':'Yes','sounds.map.no':'No',
-      'sounds.map.roots':'Roots','sounds.map.dub':'Dub','sounds.map.steppers':'Steppers',
-      'sounds.map.vinyl':'Vinyl','sounds.map.selfbuilt':'Self-built',
-      'people.page.eyebrow':'05 — The People','people.page.heading':'THE PEOPLE','people.page.tag':'Because culture is people.',
-      'role.artist':'Artist',
-      'people.note':'Real portraits from real dances — no stock photography, ever.',
-      'contact.page.eyebrow':'06 — Contact','contact.page.heading':'GOT A SOUND?',
-      'contact.page.lead':'Sound System Diaries is always looking for new sounds, new people and new stories.',
-      'contact.tag.soundsystems':'Sound Systems','contact.tag.artists':'Artists','contact.tag.selectors':'Selectors','contact.tag.festivals':'Festivals','contact.tag.promoters':'Promoters','contact.tag.photographers':'Photographers',
-      'contact.page.cta':'Get In Touch','contact.page.ctaSound':'Propose A Sound','contact.page.ctaSession':'Report A Session',
-      'filters.empty':'Nothing matches these filters.',
-      'diaries.filter.search':'Search diaries…','diaries.filter.allYears':'All years','diaries.filter.allLocations':'All locations','diaries.filter.allSounds':'All sound systems',
-      'diaries.detail.back':'All Diaries','diaries.detail.notfound':"This diary couldn't be found.",'diaries.detail.followIG':'Follow on Instagram','diaries.detail.share':'Share','diaries.detail.copied':'Link copied!','diaries.detail.related':'Related Diaries',
-      'events.view.list':'List','events.view.week':'Week','events.week.this':'This week','events.week.next':'Next week','events.view.month':'Month','events.filter.allLocations':'All locations','events.filter.allMonths':'All months','events.archive.toggle':'Past events',
-      'events.submit.cta':'Submit an Event','events.submit.title':'Submit an Event','events.submit.note':"Every submission is reviewed by Siaka before it's added to the calendar — nothing is published automatically.",
-      'events.submit.name':'Event name','events.submit.location':'Location','events.submit.date':'Date','events.submit.sounds':'Sound systems / lineup','events.submit.organizerEmail':'Your email','events.submit.link':'Official link (optional)','events.submit.desc':'Description','events.submit.submitBtn':'Send for review',
-      'events.submit.success':'Thanks — your event has been sent for review.','events.submit.error':"Something went wrong — please try again or email us directly.",
-      'people.filter.all':'All categories','role.selector':'Selector','role.producer':'Producer','role.singer':'Singer','role.mc':'MC','role.crew':'Sound System Crew','role.engineer':'Sound Engineer','role.organizer':'Organizer','role.photographer':'Photographer','role.other':'Other'
-    },
     it:{
       'nav.home':'Home','home.map.eyebrow':'Il diario','home.map.heading':'La mappa dei sound system italiani','home.map.hint':'Tocca un punto per scoprire il sound','nav.about':'Chi Sono','nav.diaries':'Diari','nav.events':'Eventi','nav.sounds':'Sound','nav.people':'Persone','nav.contact':'Contatti',
       'hero.eyebrow':'Un Diario Della Cultura Sound System','hero.tag':'Musica · Persone · Cultura · Ricordi','hero.script':'Un diario visivo di cultura Roots, Reggae, Dub e Sound System.','hero.cta.diaries':'Scopri Il Diario','hero.cta.propose':'Proponi Un Sound',
@@ -1785,99 +1633,9 @@
       'events.submit.success':'Grazie — il tuo evento è stato inviato per la verifica.','events.submit.error':'Qualcosa è andato storto — riprova o scrivici direttamente.',
       'people.filter.all':'Tutte le categorie','role.selector':'Selector','role.producer':'Producer','role.singer':'Cantante','role.mc':'MC','role.crew':'Crew Sound System','role.engineer':'Sound Engineer','role.organizer':'Organizzatore','role.photographer':'Fotografo','role.other':'Altro'
     },
-    es:{
-      'nav.home':'Inicio','nav.about':'Sobre Mí','nav.diaries':'Diarios','nav.events':'Eventos','nav.sounds':'Sonidos','nav.people':'Personas','nav.contact':'Contacto',
-      'hero.eyebrow':'Un Diario De La Cultura Sound System','hero.tag':'Música · Personas · Cultura · Recuerdos','hero.script':'Un diario visual de cultura Roots, Reggae, Dub y Sound System.','hero.cta.diaries':'Descubre El Diario','hero.cta.propose':'Propón Un Sound',
-      'marquee.culture':'Cultura',
-      'about.teaser.eyebrow':'Quién está detrás','about.teaser.heading':'SOY SHAKA.',
-      'about.teaser.body':'Sound System Diaries nació de una pasión simple: la cultura Roots, Reggae Dub y Sound System.',
-      'about.teaser.cta':'Lee Mi Historia',
-      'diaries.teaser.eyebrow':'Los Diarios','diaries.teaser.heading':'Momentos Para Recordar','diaries.teaser.cta':'Ver Todos Los Diarios',
-      'events.teaser.eyebrow':'Eventos','events.teaser.heading':'Lo Que Viene','events.teaser.cta':'Ver Todos Los Eventos',
-      'diaries.watchTag':'▶ Ver',
-      'diaries.watchAria1':'Ver el vídeo en Instagram — Lowland Festival 2026',
-      'sounds.teaser.eyebrow':'Los Sonidos','sounds.teaser.heading':'Cada Sonido Tiene Una Historia','sounds.teaser.cta':'Explora Los Sonidos',
-      'people.teaser.eyebrow':'Las Personas','people.teaser.heading':'Rostros De La Cultura','people.teaser.cta':'Conoce A Las Personas',
-      'contact.teaser.eyebrow':'¿Tienes Un Sonido?','contact.teaser.heading':'Añadamos Tu Historia Al Diario','contact.teaser.cta':'Contáctame',
-      'about.tape':'desde la pista',
-      'about.page.eyebrow':'04 — Sobre Mí','about.page.imtag':'SOY',
-      'about.page.p1':'Sound System Diaries nació de mi pasión por la música: la cultura Roots, Reggae Dub y Sound System.',
-      'about.page.p2':'Voy a los bailes, e intento capturar todo lo que a menudo no se puede explicar con palabras: las vibraciones, la energía del sound, la gente, las conexiones y esos momentos que hacen que cada session sea especial.',
-      'about.page.p3':'No quiero contar esta cultura desde fuera. Quiero vivirla, conocerla, documentarla y compartirla.',
-      'about.page.p4':'Cada vídeo, cada foto y cada momento que recojo es un pequeño fragmento de un viaje que estoy viviendo personalmente, sound tras sound.',
-      'about.page.p5':'Sound System Diaries es mi manera de dar valor a estos momentos, descubrir nuevos sounds, conocer nuevas personas y seguir aprendiendo de una cultura que me inspira profundamente.',
-      'about.page.p6':'Esto es lo que hay detrás de Sound System Diaries.',
-      'about.page.final':'No solo imágenes. No solo música. Sino experiencias, personas, vibraciones y momentos para recordar.',
-      'about.journey.label':'El Viaje Hasta Ahora',
-      'diaries.page.eyebrow':'02 — Los Diarios','diaries.page.heading':'LOS DIARIOS','diaries.page.tag':'Momentos para recordar.',
-      'diary1.dateLabel':'10–12 septiembre 2026','diary1.loc':'Países Bajos','diary1.desc':'Bajos pesados, un campo abierto y una noche que no termina nunca. Un diario fotográfico desde la pista, entre selectors, operators y el público que lo mantiene todo unido.',
-      'diaries.watchAria2':'Ver el vídeo en Instagram — Reno Splash Festival 2026',
-      'diary2.dateLabel':'11–12 julio 2026','diary2.loc':'Bolonia, IT','diary2.desc':'Dos noches en Officina Bistrot, entre voces pesadas y selecciones dub directamente desde la mesa de mezclas.',
-      'diaries.watchOnIG':'▶ Ver en Instagram','diaries.viewDiary':'Ver Diario','diaries.closeDiary':'Cerrar Diario',
-      'diaries.galleryVideoNote':'Toca un clip para verlo en Instagram.',
-      'diary1.video.galas':'Ver el vídeo en Instagram — Galas @ Lowland Festival 2026',
-      'diary1.video.bababoom':'Ver el vídeo en Instagram — Bababoom HiFi @ Lowland Festival 2026',
-      'diary1.video.jules':'Ver el vídeo en Instagram — Jules I @ Lowland Festival 2026',
-      'diary1.video.worldinapressure':'Ver el vídeo en Instagram — Bababoom Hi-Fi @ Lowland Festival 2026',
-      'diary2.video.juniorkelly':'Ver el vídeo en Instagram — Junior Kelly @ Reno Splash Festival 2026',
-      'diary2.video.drdubwiser':'Ver el vídeo en Instagram — Dr Dubwiser @ Reno Splash Festival 2026',
-      'diary2.video.princealla':'Ver el vídeo en Instagram — Prince Alla @ Reno Splash Festival 2026',
-      'events.page.eyebrow':'03 — Eventos','events.page.heading':'EVENTOS','events.page.tag':'Lo que viene.',
-      'event14.date':'16 OCT','event14.location':'Venafro (IS) — Monkeys Bar','event14.name':'BREDDA ITAL — DUB REGGAE SELECTION','event14.sounds':'Bredda Ital','event14.desc':'Selección dub reggae, empieza a las 22:00.',
-      'event15.date':'16 OCT','event15.location':'Como — Arci Joshua Blues Club','event15.name':'HOPE INA DE YARD','event15.sounds':'Rising Hope Sound System · Monza Ina De Yard','event15.desc':'Una noche de música reggae y dancehall con Vito War — "el padrino del reggae italiano" — presentada por Rising Hope Sound System y Monza Ina De Yard. Contribución artística 5€, entrada reservada a socios ARCI, comienza a las 21:30.',
-      'event16.date':'16 OCT','event16.location':'Bologna — Officina Bistrot (DUMBO), Via Camillo Casarini 19','event16.name':'FLYAH BACK — LA DANCEHALL COME UNA VOLTA','event16.sounds':'Roots Balera · Jitsu Ken Tai','event16.desc':'Reggae, dancehall y hip hop de 19:00 a 3:00 de la madrugada. Entrada gratuita, sin necesidad de carnet.',
-      'event13.date':'17 OCT','event13.location':'Recanati (MC) — Spaziotempo','event13.name':'DUB ROOM VOL. 2','event13.sounds':'Doublespliff · Mannaroman · Zizze','event13.desc':'Doublespliff ft Mannaroman y Zizze — entrada reservada a socios ARCI.',
-      'event12.date':'17 OCT','event12.location':'Roma — CSA Intifada, Via di Casal Brucciato 15','event12.name':'MOA ANBESSA — FULL CREW IN SESSION','event12.sounds':'Jah Station Soundsystem','event12.desc':'Moa Anbessa, full crew in session, amplificados por Jah Station Soundsystem. Early vibes de Mash Up Babylon.',
-      'event8.date':'24 OCT','event8.location':'Romola (FI) — Piazza Aiaccia, 1','event8.name':'DUB NIGHT WITH JAH STATION','event8.sounds':'Meet: Trail Foundation · Romola Soundsystem','event8.desc':'De 18:00 a 02:00 — 3 sounds, 1 yard. Entrada con carnet ARCI.',
-      'event11.date':'07 NOV','event11.location':'Presicce-Acquarica (LE) — Suoni Unione Kultura Arte','event11.name':'DUBWISE ROOM — ORIGINAL SALENTO DUB CLUB','event11.sounds':'Bababoom HiFi · Earthikal Towa Sound System','event11.desc':'Bababoom HiFi — Original Roots Defender de Nápoles — y Earthikal Towa Sound System, invitado especial Brisco. Entrada reservada a socios, inscripción online mediante código QR.',
-      'events.more':'Más eventos próximamente en el diario',
-      'sounds.page.eyebrow':'01 — Los Sonidos','sounds.page.heading':'LOS SONIDOS','sounds.page.tag':'Cada sonido tiene una historia.','sounds.detail.back':'Todos Los Sounds','sounds.detail.notfound':'No se encontró este sound system.','sounds.detail.inDiaries':'Presente En Estos Diarios','sounds.detail.inEvents':'Toca En Estos Eventos','sounds.detail.moreSoon':'Más contenido sobre este sound llegará pronto.',
-      'sound.addCity':'— añade ciudad —','sound.italy':'Italia',
-            'sounds.more':'Más sonidos llegarán pronto al diario',
-      'sounds.view.grid':'Cuadrícula','sounds.view.map':'Mapa',
-      'sounds.map.unlocated':'+{n} sound systems aún sin ciudad — añádela desde el panel de gestión',
-      'sounds.map.tbd':'','sounds.map.since':'Desde','sounds.map.yes':'Sí','sounds.map.no':'No',
-      'sounds.map.roots':'Roots','sounds.map.dub':'Dub','sounds.map.steppers':'Steppers',
-      'sounds.map.vinyl':'Vinilo','sounds.map.selfbuilt':'Autoconstruido',
-      'people.page.eyebrow':'05 — Las Personas','people.page.heading':'LAS PERSONAS','people.page.tag':'Porque la cultura es gente.',
-      'role.artist':'Artista',
-      'people.note':'Retratos reales de bailes reales — nunca fotos de archivo.',
-      'contact.page.eyebrow':'06 — Contacto','contact.page.heading':'¿TIENES UN SONIDO?',
-      'contact.page.lead':'Sound System Diaries siempre está buscando nuevos sonidos, nueva gente y nuevas historias.',
-      'contact.tag.soundsystems':'Sound Systems','contact.tag.artists':'Artistas','contact.tag.selectors':'Selectors','contact.tag.festivals':'Festivales','contact.tag.promoters':'Promotores','contact.tag.photographers':'Fotógrafos',
-      'contact.page.cta':'Contáctame','contact.page.ctaSound':'Propón Un Sound','contact.page.ctaSession':'Reporta Una Session',
-      'filters.empty':'Nada coincide con estos filtros.',
-      'diaries.filter.search':'Buscar en los diarios…','diaries.filter.allYears':'Todos los años','diaries.filter.allLocations':'Todas las ubicaciones','diaries.filter.allSounds':'Todos los sound systems',
-      'diaries.detail.back':'Todos los Diarios','diaries.detail.notfound':'No se encontró este diario.','diaries.detail.followIG':'Seguir en Instagram','diaries.detail.share':'Compartir','diaries.detail.copied':'¡Enlace copiado!','diaries.detail.related':'Diarios Relacionados',
-      'events.view.list':'Lista','events.view.month':'Mes','events.filter.allLocations':'Todas las ubicaciones','events.filter.allMonths':'Todos los meses','events.archive.toggle':'Eventos pasados',
-      'events.submit.cta':'Proponer un Evento','events.submit.title':'Proponer un Evento','events.submit.note':'Cada propuesta es revisada por Siaka antes de añadirse al calendario — ningún evento se publica automáticamente.',
-      'events.submit.name':'Nombre del evento','events.submit.location':'Ubicación','events.submit.date':'Fecha','events.submit.sounds':'Sound systems / lineup','events.submit.organizerEmail':'Tu email','events.submit.link':'Enlace oficial (opcional)','events.submit.desc':'Descripción','events.submit.submitBtn':'Enviar para revisión',
-      'events.submit.success':'Gracias — tu evento fue enviado para revisión.','events.submit.error':'Algo salió mal — intenta de nuevo o escríbenos directamente.',
-      'people.filter.all':'Todas las categorías','role.selector':'Selector','role.producer':'Productor','role.singer':'Cantante','role.mc':'MC','role.crew':'Crew Sound System','role.engineer':'Sound Engineer','role.organizer':'Organizador','role.photographer':'Fotógrafo','role.other':'Otro'
-    }
   };
 
-  var ITALY_MAP_PATHS = [
-    'M 43.82,218.19 L 54.87,204.68 L 52.51,200.06 L 53.37,197.07 L 37.02,200.95 L 19.26,192.89 L 13.13,184.27 L 13.43,180.39 L 16.23,179.74 L 11.54,172.77 L 17.25,166.83 L 16.93,163.00 L 22.63,162.10 L 18.91,155.26 L 20.04,153.08 L 6.27,147.47 L 6.02,140.24 L 2.26,139.52 L 0.00,134.05 L 7.19,130.29 L 13.48,131.81 L 17.08,127.08 L 22.71,126.61 L 25.64,123.90 L 24.36,118.96 L 28.21,113.80 L 18.83,106.90 L 18.67,97.70 L 9.42,92.16 L 9.64,84.66 L 15.91,83.62 L 20.94,78.60 L 24.13,82.94 L 28.76,82.81 L 33.68,78.68 L 38.19,80.36 L 47.59,74.20 L 52.32,75.03 L 55.16,78.54 L 62.42,79.03 L 64.56,73.77 L 69.90,72.57 L 70.94,66.76 L 77.02,63.49 L 76.29,58.06 L 73.34,55.71 L 85.15,47.56 L 84.72,44.54 L 91.34,41.92 L 92.92,45.49 L 91.66,56.44 L 96.15,58.67 L 100.15,65.15 L 106.75,65.10 L 112.27,68.26 L 108.93,74.12 L 114.40,76.19 L 116.79,82.19 L 115.31,84.87 L 121.27,85.51 L 124.21,80.10 L 119.16,75.37 L 121.16,73.80 L 120.18,70.92 L 132.22,57.55 L 134.87,51.25 L 132.21,43.82 L 133.97,39.73 L 137.99,38.85 L 140.43,41.77 L 142.98,39.00 L 143.01,47.89 L 147.44,52.89 L 155.24,53.67 L 156.92,49.62 L 167.80,47.68 L 169.99,49.60 L 170.01,54.10 L 172.99,55.51 L 172.57,57.88 L 176.87,58.10 L 179.07,55.90 L 175.53,50.28 L 178.53,45.81 L 172.22,43.29 L 172.40,36.84 L 175.33,32.00 L 182.24,30.35 L 182.48,34.19 L 185.10,36.09 L 194.01,36.54 L 195.01,31.71 L 190.44,30.22 L 189.64,27.25 L 194.29,15.21 L 198.11,16.50 L 203.88,14.06 L 208.68,17.61 L 207.03,20.00 L 221.74,21.54 L 224.83,17.68 L 225.46,11.60 L 228.96,7.98 L 252.12,4.81 L 258.31,7.74 L 282.37,0.00 L 281.40,3.79 L 277.17,5.18 L 279.55,9.84 L 278.34,11.46 L 284.92,13.54 L 286.54,16.45 L 285.38,20.33 L 289.10,20.90 L 293.40,26.75 L 333.25,35.87 L 340.32,34.13 L 357.53,37.94 L 356.26,43.58 L 351.71,43.63 L 340.46,53.17 L 342.88,59.40 L 354.97,61.17 L 345.54,72.95 L 348.81,75.75 L 353.90,74.48 L 350.45,83.59 L 351.60,86.38 L 361.69,90.80 L 367.87,98.20 L 363.95,101.63 L 357.99,100.82 L 362.26,99.62 L 355.67,91.19 L 348.43,86.60 L 347.61,90.74 L 349.42,92.03 L 343.38,95.14 L 330.89,92.94 L 326.44,98.08 L 317.11,99.51 L 290.18,113.08 L 286.10,124.48 L 287.91,135.08 L 299.08,143.43 L 290.89,155.52 L 290.00,155.78 L 287.26,155.40 L 290.51,155.34 L 287.06,151.87 L 284.07,153.63 L 285.46,153.43 L 283.19,162.04 L 285.65,177.41 L 290.86,194.42 L 305.79,209.73 L 316.84,214.07 L 335.95,230.59 L 344.42,235.24 L 347.09,233.88 L 353.07,239.31 L 369.48,290.83 L 375.12,302.51 L 397.67,327.29 L 407.92,332.35 L 409.14,338.29 L 430.69,349.57 L 443.41,351.05 L 473.50,347.71 L 479.97,350.13 L 482.20,352.22 L 482.36,359.61 L 467.79,370.70 L 470.68,380.80 L 502.34,398.01 L 527.88,407.78 L 547.43,423.61 L 570.52,433.34 L 572.56,434.90 L 570.08,436.47 L 574.46,436.34 L 577.82,444.22 L 595.18,460.07 L 600.00,472.56 L 594.77,480.21 L 593.47,492.18 L 591.21,493.96 L 576.29,484.71 L 573.40,479.81 L 574.56,477.50 L 572.39,476.20 L 574.25,472.42 L 566.71,460.57 L 548.95,459.84 L 533.68,452.14 L 535.83,448.64 L 529.50,444.69 L 519.22,449.40 L 503.41,474.39 L 504.51,482.60 L 497.48,495.78 L 499.56,498.48 L 499.34,502.90 L 511.72,505.50 L 531.22,520.36 L 528.84,526.64 L 530.76,533.61 L 528.77,540.30 L 533.67,545.88 L 528.05,554.82 L 522.43,551.77 L 517.78,552.43 L 503.36,560.38 L 499.83,567.03 L 501.75,586.21 L 496.43,592.22 L 488.90,595.77 L 481.19,606.09 L 480.09,613.31 L 476.11,620.33 L 459.40,620.33 L 454.55,614.87 L 454.33,600.23 L 462.44,596.31 L 468.20,585.13 L 469.35,578.25 L 464.58,571.61 L 472.17,566.30 L 478.21,567.06 L 482.00,564.68 L 483.98,554.15 L 477.86,545.57 L 474.80,524.47 L 472.50,517.35 L 466.50,509.98 L 461.21,490.95 L 461.74,487.09 L 454.21,474.96 L 448.82,474.95 L 443.59,480.46 L 436.08,478.29 L 436.09,474.78 L 429.11,468.23 L 424.17,468.14 L 417.87,463.32 L 422.35,453.50 L 411.73,434.73 L 388.33,441.26 L 389.05,437.42 L 396.09,432.71 L 395.22,429.52 L 385.57,422.68 L 381.56,426.04 L 377.28,423.49 L 375.60,424.41 L 376.46,427.11 L 373.94,426.16 L 372.55,416.49 L 358.75,395.94 L 352.80,394.45 L 350.28,398.25 L 335.71,391.94 L 323.80,396.70 L 318.02,386.69 L 302.45,382.01 L 293.24,368.83 L 282.28,361.65 L 277.65,349.58 L 266.76,341.67 L 262.72,342.35 L 252.50,324.34 L 234.27,315.95 L 230.04,319.69 L 225.57,317.69 L 225.84,314.08 L 229.63,313.66 L 229.75,308.06 L 218.18,294.42 L 207.04,290.01 L 209.16,288.04 L 209.20,282.77 L 203.50,279.86 L 195.19,281.04 L 194.55,277.40 L 197.24,270.91 L 196.55,259.76 L 184.93,239.54 L 185.50,239.42 L 186.31,237.01 L 185.03,238.61 L 182.19,217.46 L 173.65,207.13 L 168.35,206.32 L 162.65,201.41 L 160.72,202.02 L 161.73,205.53 L 131.60,185.29 L 130.70,188.63 L 124.72,183.66 L 106.80,179.93 L 92.04,189.35 L 90.70,195.66 L 82.86,199.42 L 77.51,209.35 L 78.05,211.92 L 72.87,216.27 L 52.80,224.01 L 46.89,223.74 L 43.82,218.19 Z',
-    'M 318.09,613.37 L 325.44,609.35 L 324.19,606.00 L 326.83,602.39 L 331.17,603.82 L 337.40,600.08 L 340.90,607.93 L 348.65,607.67 L 350.03,612.59 L 359.10,617.31 L 373.11,612.49 L 386.51,614.82 L 398.30,612.47 L 404.07,610.33 L 409.73,604.06 L 418.10,602.29 L 427.28,607.09 L 433.07,602.72 L 433.74,596.98 L 434.58,600.60 L 437.18,601.31 L 449.72,594.87 L 455.37,597.15 L 451.78,598.67 L 447.31,610.24 L 433.20,631.78 L 431.34,643.99 L 426.76,650.37 L 427.46,661.57 L 432.81,663.15 L 435.30,666.68 L 433.70,666.85 L 434.14,669.59 L 431.79,667.01 L 431.74,669.79 L 434.36,675.21 L 437.33,675.80 L 436.31,680.36 L 439.39,682.55 L 436.30,682.54 L 430.15,688.82 L 427.23,696.88 L 429.39,704.54 L 426.43,706.89 L 423.31,703.22 L 416.20,701.25 L 411.36,703.10 L 396.83,697.49 L 391.28,685.99 L 385.01,679.08 L 375.91,675.58 L 365.85,676.08 L 354.89,669.89 L 349.54,663.69 L 343.17,662.44 L 330.04,649.70 L 322.53,649.46 L 317.36,643.94 L 305.04,645.09 L 301.53,639.52 L 294.80,635.28 L 292.53,628.63 L 295.58,623.85 L 294.20,621.52 L 297.30,614.66 L 295.93,614.22 L 306.89,607.92 L 307.71,602.59 L 309.82,603.13 L 312.79,610.80 L 318.09,613.37 Z',
-    'M 89.54,452.10 L 84.17,439.64 L 79.54,441.27 L 79.16,437.92 L 77.58,441.86 L 76.84,440.15 L 79.61,433.72 L 76.00,430.28 L 80.31,420.91 L 78.16,416.46 L 79.46,413.92 L 84.49,422.15 L 94.30,424.22 L 109.15,417.33 L 120.33,403.69 L 127.75,401.17 L 127.01,395.34 L 131.60,394.58 L 133.69,398.99 L 138.06,398.01 L 141.08,400.07 L 141.98,404.99 L 146.05,401.46 L 148.33,404.23 L 145.22,411.45 L 148.03,409.52 L 147.75,411.82 L 149.70,410.60 L 153.24,412.45 L 150.56,411.86 L 148.74,416.93 L 145.07,417.94 L 152.22,417.49 L 150.89,419.56 L 156.42,422.68 L 153.60,426.66 L 157.58,433.89 L 157.65,439.11 L 161.52,444.01 L 158.29,453.33 L 151.20,462.72 L 152.85,470.17 L 156.84,474.56 L 154.39,480.90 L 155.85,484.57 L 154.14,486.55 L 152.29,516.32 L 149.90,523.70 L 151.71,527.30 L 149.09,529.61 L 148.93,535.66 L 146.15,541.14 L 145.09,538.66 L 141.81,539.29 L 135.95,533.72 L 130.47,532.15 L 127.84,535.24 L 125.32,533.08 L 121.71,535.81 L 120.18,539.21 L 122.45,541.78 L 121.00,542.06 L 121.09,547.50 L 112.42,555.96 L 105.62,551.85 L 101.57,556.70 L 98.29,545.38 L 96.06,543.53 L 92.91,543.81 L 91.58,549.71 L 89.69,550.19 L 86.98,540.95 L 90.78,540.16 L 92.82,543.66 L 93.92,541.81 L 87.88,532.89 L 91.32,527.91 L 88.11,522.22 L 90.10,518.55 L 88.56,516.62 L 93.02,506.98 L 91.68,496.20 L 94.65,499.17 L 98.01,489.04 L 94.09,485.93 L 91.25,489.43 L 89.40,486.33 L 90.17,478.66 L 88.31,477.39 L 94.14,473.95 L 92.29,467.82 L 93.69,461.22 L 88.59,456.85 L 89.54,452.10 Z'
-  ];
-  var ITALY_MAP_VIEWBOX_W = 600, ITALY_MAP_VIEWBOX_H = 706.9;
-  // Projects lat/lon onto the map's SVG coordinate space (equirectangular, corrected
-  // for Italy's mean latitude so the outline isn't horizontally stretched). This lets
-  // Siaka add a new sound system's coordinates from the admin panel — no separate
-  // "map position" field to compute by hand, the pin appears automatically.
-  var ITALY_MAP_PROJ = {lonMin: 6.626621418032804, latMax: 47.0831730819083, cosCorr: 0.7447141944826597, scale: 67.73957093768041};
-  function projectLatLon(lat, lon){
-    return {
-      x: (lon - ITALY_MAP_PROJ.lonMin) * ITALY_MAP_PROJ.cosCorr * ITALY_MAP_PROJ.scale,
-      y: (ITALY_MAP_PROJ.latMax - lat) * ITALY_MAP_PROJ.scale
-    };
-  }
-
 var SOUNDS_MAP_DATA = __SOUNDS_DATA__;
-// sound ancora senza foto: non sono in elenco, ma il loro link mostra un messaggio invece di un errore
-var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -1967,7 +1725,7 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
     if(!group || !group.length) return;
     document.querySelectorAll('.map-pin.active').forEach(function(b){ b.classList.remove('active'); });
     if(btn) btn.classList.add('active');
-    var dict = I18N[currentLang] || I18N.en;
+    var dict = I18N[currentLang] || I18N.it;
     var headTitle = group.length === 1 ? group[0].name : (group[0].city || group[0].region || '');
     var itemsHtml = group.map(function(s){
       var photoSrc = s.hasPhoto ? soundPhotoSrc(s.id) : null;
@@ -1997,7 +1755,7 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
           (locYr ? '<span class="yr">' + esc(locYr) + '</span>' : '') +
           (tags ? '<div class="map-popup-tags">' + tags + '</div>' : '') +
           (facts ? '<div class="map-popup-tags">' + facts + '</div>' : '') +
-          '<div style="margin-top:12px;"><a class="btn" style="padding:6px 12px;font-size:.65rem;" href="#sound/' + esc(s.id) + '">' + esc(dict['sounds.map.open'] || 'Scheda') + ' →</a></div>' +
+          '<div style="margin-top:12px;"><a class="btn" style="padding:6px 12px;font-size:.65rem;" href="/sound/' + esc(s.id) + '/">' + esc(dict['sounds.map.open'] || 'Scheda') + ' →</a></div>' +
           (social ? '<div class="map-popup-social">' + social + '</div>' : '') +
         '</div>' +
       '</div>';
@@ -2010,7 +1768,7 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
       itemsHtml;
     backdropEl.classList.add('active');
     document.getElementById('mapPopupCloseBtn').addEventListener('click', closeMapPopup);
-    popupEl.querySelectorAll('a[href^="#sound/"]').forEach(function(a){ a.addEventListener('click', closeMapPopup); });
+    popupEl.querySelectorAll('a[href^="/sound/"]').forEach(function(a){ a.addEventListener('click', closeMapPopup); });
   }
 
   function closeMapPopup(){
@@ -2058,30 +1816,17 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
     'map.sounds':'Sound','map.events':'Eventi','map.noevents':'Nessun evento in programma al momento',
     'map.toevents':'Vai agli eventi','search.ph':'Cerca un sound o una città…','search.none':'Nessun sound trovato','search.allRegions':'Tutte le regioni'
   });
-  Object.assign(I18N.en, {'hero.v3.sub':'The diary of Italian sound systems','hero.v3.map':'Explore the map','ev261114r.date':'14 NOV','ev261114r.location':"Rho (MI) — SOS Fornace",'ev261114r.name':"BACKABUSH MEETS ECHOTRONIX",'ev261114r.sounds':"Backabush · Echotronix · Lion Warriah · Ja Snoke",'ev261114r.desc':"Backabush meets Echotronix Sound System, with Lion Warriah and Ja Snoke. From 10pm to 3am.",'ev261114.date':'14 NOV','ev261114.location':"Bologna — Sottotetto Soundclub, Via Viadagola 16",'ev261114.name':"SOUND SYSTEM CONFERENCE — THREE THE HARD WAY",'ev261114.sounds':"Heavy Rootation · Dub Hunters · Peaceful Warriors",'ev261114.desc':"3 sounds, one yard: Heavy Rootation, Dub Hunters and Peaceful Warriors in the same room. Entry €10 with 2026 membership card, from 11pm. Night buses 21b and N3.",'ev261205.date':'05 DEC','ev261205.location':"Presicce-Acquarica (LE) — Suoni Unione Kultura Arte",'ev261205.name':"DUBWISE ROOM — BLACK STAR LINE SOUND SYSTEM",'ev261205.sounds':"Black Star Line Sound System · Stephen I · Irie Youthman",'ev261205.desc':"Original Salento Dub Club: Black Star Line Sound System ft Stephen I, special guest Irie Youthman from Treviso. Members only, online membership. Gate open 10pm till morning.",'ev261212.date':'12 DEC','ev261212.location':"Roma — CSOA Ex Snia, Via Prenestina 173",'ev261212.name':"SKANKIN' TREE PRESENTS HENRY SKENG",'ev261212.sounds':"Henry Skeng aka King Pharaoh · Skankin' Tree Sound System",'ev261212.desc':"Straight from Brixton, London: Henry Skeng aka King Pharaoh with Skankin' Tree Sound System. Entry €5, 8pm to 2am.",
-    'latest.eyebrow':'Diary','latest.heading':'Recently added sounds','latest.cta':'See all sounds',
-    'grow.eyebrow':'Independent culture · built together','grow.heading':'Grow the diary',
-    'grow.body':'Add your sound, tell your story or submit a dance. We build the diary of Italian sound systems together.',
-    'grow.sound':'Add your sound','grow.event':'Submit an event','grow.contact':'Write to us',
-    'sd.chip':'Sound System','sd.founded':'Founded','sd.region':'Region','sd.city':'City','sd.story':'The story',
-    'sd.nostory':'The story of this sound is coming soon. Part of the crew? Send us your story, how you built the system and a photo: we will publish it here.',
-    'sd.sendstory':'Send your story','sd.share':'Share','sd.copied':'Link copied','sd.location':'Where',
-    'sd.area':'Approximate area within the region','sd.kind':'Music','sd.zoom':'Enlarge photo','sd.photo':'Photo:','sd.back':'All sounds',
-    'map.sounds':'Sounds','map.events':'Events','map.noevents':'No upcoming events right now',
-    'map.toevents':'Go to events','search.ph':'Search a sound or a city…','search.none':'No sound found','search.allRegions':'All regions'
-  });
   var currentLang = 'it';
   // il sito è solo in italiano
   try { localStorage.removeItem('ssd_lang'); } catch(e) {}
 
   function t(key){
-    var dict = I18N[currentLang] || I18N.en;
-    return (key in dict) ? dict[key] : (I18N.en[key] || '');
+    var dict = I18N[currentLang] || I18N.it;
+    return (key in dict) ? dict[key] : (I18N.it[key] || '');
   }
 
   function updateTitleFor(name){
-    if(name === 'sound'){ var sid = (location.hash.split('/')[1] || '').trim(); var so = SOUNDS_MAP_DATA.filter(function(x){ return x.id === sid; })[0]; if(so){ document.title = so.name + ' — Sound System Diaries'; return; } }
-    var langTitles = TITLES[currentLang] || TITLES.en;
+    var langTitles = TITLES[currentLang] || TITLES.it;
     document.title = langTitles[name] || langTitles.home;
   }
 
@@ -2139,7 +1884,7 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
           io.unobserve(entry.target);
         }
       });
-    }, {threshold:.12, rootMargin:'-8% 0px -8% 0px'});
+    }, {threshold:0, rootMargin:'0px 0px -4% 0px'});
   }
   function observeReveals(scope){
     var els = scope.querySelectorAll('.reveal:not(.is-visible)');
@@ -2216,31 +1961,35 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
     var h = (location.hash || '').replace('#','').split('/')[0];
     return PAGES.indexOf(h) !== -1 ? h : 'home';
   }
-  function showPage(name){
+  function showPage(name, inizio){
     var target = null;
     document.querySelectorAll('.page').forEach(function(p){
       var isMatch = p.dataset.page === name;
       p.classList.toggle('active', isMatch);
       if(isMatch) target = p;
     });
-    var navName = name === 'diary' ? 'diaries' : (name === 'sound' ? 'sounds' : name); // detail pages keep their parent section highlighted in the nav
+    var navName = name === 'diary' ? 'diaries' : name; // detail pages keep their parent section highlighted in the nav
     document.querySelectorAll('[data-nav]').forEach(function(a){
       a.classList.toggle('active', a.dataset.nav === navName);
     });
     updateTitleFor(name);
-    window.scrollTo(0, 0);
+    if(!inizio) window.scrollTo(0, 0); // al primo caricamento e col tasto indietro il browser torna dov'eri
     onScroll();
     onHeroScroll();
     if(target) observeReveals(target);
   }
+  var primaVolta = true, eventiPronti = false;
   function route(){
+    var vs = location.hash.match(/^#sound\/([a-z0-9-]+)/);
+    if(vs){ location.href = '/sound/' + vs[1] + '/'; return; }
     var name = pageFromHash();
-    showPage(name);
+    showPage(name, primaVolta);
+    primaVolta = false;
+    var st = document.getElementById('ssdStart'); if(st) st.parentNode.removeChild(st);
+    // le viste Settimana e Mese si preparano solo quando servono
+    if(name === 'events' && !eventiPronti){ eventiPronti = true; [renderEventsMonthView, renderEventsWeekView].forEach(function(f){ try { f(); } catch(e){} }); }
     if(name === 'diary'){
       renderDiaryDetail((location.hash.split('/')[1] || '').trim());
-    }
-    if(name === 'sound'){
-      renderSoundDetail((location.hash.split('/')[1] || '').trim());
     }
     if(name === 'submit'){ sfShowTab(location.hash.split('/')[1] === 'event' ? 'event' : 'sound'); }
     if(name === 'events' && location.hash.split('/')[1] === 'submit'){ location.replace('#submit/event'); return; }
@@ -2403,180 +2152,6 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
   function splitNames(str){
     return String(str || '').split('|').map(function(s){ return s.trim(); }).filter(Boolean);
   }
-  function renderSoundDetail(id){
-    var el = document.getElementById('soundDetailContent');
-    if(!el) return;
-    var s = SOUNDS_MAP_DATA.filter(function(x){ return x.id === id; })[0];
-    var card = document.querySelector('.sound-card[data-sound-id="' + id + '"]');
-    if(!s || !card){
-      var hn = (typeof HIDDEN_SOUNDS === 'object' && HIDDEN_SOUNDS[id]) || '';
-      var msg = hn ? (hn + ': la scheda è in preparazione e arriverà presto nel diario.') : t('sounds.detail.notfound');
-      el.innerHTML = '<div style="padding:48px 0;text-align:center"><p class="diary-desc" style="margin-bottom:24px">' + esc(msg) + '</p><a class="btn btn-gold" href="#sounds">' + esc(t('sounds.detail.back')) + '</a></div>';
-      return;
-    }
-    var imgEl = card.querySelector('img.real-photo');
-    var placeEl = card.querySelector('.place');
-    var place = placeEl ? placeEl.textContent : '';
-    var photoHtml = imgEl
-      ? '<img loading="lazy" decoding="async" class="ph real-photo" src="' + imgEl.getAttribute('src') + '" alt="' + esc(s.name) + '">'
-      : '<div class="ph pal-' + esc(s.color || 'red') + '"></div>';
-
-    var meta = [];
-    if(s.founded) meta.push('<span>' + esc(t('sounds.map.since')) + ' ' + esc(s.founded) + '</span>');
-    ['roots','dub','steppers'].forEach(function(g){
-      if(s.genres && s.genres[g]) meta.push('<span>' + esc(t('sounds.map.' + g)) + '</span>');
-    });
-    if(s.vinyl === true) meta.push('<span>' + esc(t('sounds.map.vinyl')) + ': ' + esc(t('sounds.map.yes')) + '</span>');
-    else if(s.vinyl === false) meta.push('<span>' + esc(t('sounds.map.vinyl')) + ': ' + esc(t('sounds.map.no')) + '</span>');
-    if(s.selfBuilt === true) meta.push('<span>' + esc(t('sounds.map.selfbuilt')) + ': ' + esc(t('sounds.map.yes')) + '</span>');
-    else if(s.selfBuilt === false) meta.push('<span>' + esc(t('sounds.map.selfbuilt')) + ': ' + esc(t('sounds.map.no')) + '</span>');
-
-    var social = [];
-    if(s.instagram) social.push('<a class="btn btn-gold" href="' + esc(s.instagram) + '" target="_blank" rel="noreferrer">Instagram</a>');
-    if(s.facebook) social.push('<a class="btn" href="' + esc(s.facebook) + '" target="_blank" rel="noreferrer">Facebook</a>');
-    if(s.bandcamp) social.push('<a class="btn" href="' + esc(s.bandcamp) + '" target="_blank" rel="noreferrer">Bandcamp</a>');
-    if(s.mixcloud) social.push('<a class="btn" href="' + esc(s.mixcloud) + '" target="_blank" rel="noreferrer">Mixcloud</a>');
-
-    var sName = nameKey(s.name);
-    var diaryHits = Array.prototype.slice.call(document.querySelectorAll('[data-diary-card]')).filter(function(c){
-      return splitNames(c.dataset.sounds).map(nameKey).indexOf(sName) !== -1;
-    });
-    var eventHits = Array.prototype.slice.call(document.querySelectorAll('#eventsPageGrid [data-event-card]')).filter(function(c){
-      return splitNames(c.dataset.sounds).map(nameKey).indexOf(sName) !== -1;
-    });
-    var diaryBlock = diaryHits.length ? '<div class="related-section"><h3 data-i18n="sounds.detail.inDiaries">Featured in these diaries</h3><div class="related-grid">' +
-      diaryHits.map(function(c){
-        var rid = c.dataset.id;
-        var rimg = c.querySelector('.diary-img img');
-        var rtitle = c.querySelector('.diary-title').textContent;
-        return '<a class="related-card tilt" href="#diary/' + esc(rid) + '"><img loading="lazy" decoding="async" class="ph real-photo" src="' + rimg.getAttribute('src') + '" alt="' + esc(rtitle) + '"><div class="grad"></div><span class="nm">' + esc(rtitle) + '</span></a>';
-      }).join('') + '</div></div>' : '';
-    var eventBlock = eventHits.length ? '<div class="related-section"><h3 data-i18n="sounds.detail.inEvents">Playing at these events</h3><div class="related-grid">' +
-      eventHits.map(function(c){
-        var rimg = c.querySelector('img.real-photo') || c.querySelector('img');
-        var rtitle = c.querySelector('h3').textContent;
-        return '<a class="related-card tilt" href="#events"><img loading="lazy" decoding="async" class="ph real-photo" src="' + (rimg ? (rimg.getAttribute('src') || rimg.getAttribute('data-src')) : '') + '" alt="' + esc(rtitle) + '"><div class="grad"></div><span class="nm">' + esc(rtitle) + '</span></a>';
-      }).join('') + '</div></div>' : '';
-    var noExtra = (!diaryHits.length && !eventHits.length)
-      ? '<p class="sound-no-extra" data-i18n="sounds.detail.moreSoon">More on this sound is coming soon.</p>' : '';
-
-    var dictD = I18N[currentLang] || I18N.it;
-    var Ld = function(k){ return dictD[k] || I18N.it[k] || ''; };
-    var placeTxt = [s.city, s.region].filter(Boolean).join(', ') || place;
-    var story = (currentLang === 'en' && STORY_EN[s.id]) ? STORY_EN[s.id] : ((s.story && s.story.length) ? s.story : (s.desc ? [s.desc] : []));
-    var lead = story.length ? story[0] : '';
-    if(lead.length > 260) lead = lead.slice(0, lead.lastIndexOf(' ', 250)) + '…';
-    var IC = {
-      pin:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',
-      cal:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>',
-      city:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l6-4v17M11 21V9h8v12M14 12h2M14 15h2M14 18h2M7.5 10h1M7.5 13h1M7.5 16h1"/></svg>',
-      reg:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
-      spk:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="14.5" r="4"/><circle cx="12" cy="6.8" r="1.4"/></svg>',
-      zoom:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
-    };
-    var facts = '';
-    var fact = function(icon, k, v){ return '<div class="sd3-fact"><span class="ic">' + icon + '</span><div><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div></div>'; };
-    if(s.founded) facts += fact(IC.cal, Ld('sd.founded'), s.founded);
-    if(s.city) facts += fact(IC.city, Ld('sd.city'), s.city);
-    if(s.region) facts += fact(IC.reg, Ld('sd.region'), s.region);
-    var storyHtml = story.length
-      ? '<div class="sd3-story">' + story.map(function(p){ var c = /^[«“]/.test(p) ? ' class="q"' : (/^(Testo di|Text by) /.test(p) ? ' class="by"' : ''); return '<p' + c + '>' + esc(p) + '</p>'; }).join('') + '</div>'
-      : '<div class="sd3-story"><p class="sd3-nostory">' + esc(Ld('sd.nostory')) + '</p><a class="sd3-btn gold" href="mailto:soundsystemdiaries@gmail.com?subject=' + encodeURIComponent('Storia ' + s.name) + '">' + esc(Ld('sd.sendstory')) + ' →</a></div>';
-    var locHtml = '';
-    if(s.lat != null && s.lon != null){
-      var pp = projectLatLon(s.lat, s.lon);
-      var cx = pp.x.toFixed(1), cy = pp.y.toFixed(1);
-      var mark = s.city
-        ? '<circle class="pulse" cx="' + cx + '" cy="' + cy + '" r="16"/><circle cx="' + cx + '" cy="' + cy + '" r="11" fill="#ff3b2f" stroke="#0c0c0b" stroke-width="4"/>'
-        : '<circle cx="' + cx + '" cy="' + cy + '" r="46" fill="rgba(255,59,47,.18)" stroke="#ff3b2f" stroke-width="2" stroke-dasharray="6 5"/>';
-      locHtml = '<div class="sd3-card sd3-loc"><h3><span class="ic">' + IC.pin + '</span>' + esc(Ld('sd.location')) + '</h3>' +
-        '<div class="sd3-map"><svg viewBox="0 0 600 706.9">' + ITALY_MAP_PATHS.map(function(d){ return '<path d="' + d + '"></path>'; }).join('') + mark + '</svg></div>' +
-        '<div class="sd3-locname">' + esc(s.city || s.region || '') + (s.city && s.region ? ' <span>· ' + esc(s.region) + '</span>' : (!s.city ? ' <span>· ' + esc(Ld('sd.area')) + '</span>' : '')) + '</div></div>';
-    }
-    var placeFull = [s.city, s.region, (s.region ? 'Italia' : '')].filter(Boolean).join(', ') || placeTxt;
-    var socialHtml = social.map(function(h){ return h.replace(/class="btn[^"]*"/, 'class="sd3-btn"'); }).join('');
-    // main photo first, then any extra photos of the same sound (data/sounds.json → photos)
-    var pics = imgEl ? [{src: imgEl.getAttribute('src'), credit: s.photoCredit || null, url: s.photoCreditUrl || null}].concat(s.gallery || []) : [];
-    var creditHtml = function(p){ return p.credit ? esc(Ld('sd.photo')) + ' ' + (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noreferrer">' + esc(p.credit) + '</a>' : esc(p.credit)) : ''; };
-    el.innerHTML =
-      '<div class="sd2 sd3 reveal">' +
-        '<div class="sd3-grid">' +
-          '<div class="sd3-card sd3-main">' +
-            '<div class="sd3-photo"' + (pics.length ? ' style="--sdbg:url(' + esc(pics[0].src) + ')"' : '') + '>' + photoHtml + (photoHtml.indexOf('<img') === 0 ? '<button type="button" class="sd3-zoom" id="sdZoom" aria-label="' + esc(Ld('sd.zoom')) + '">' + IC.zoom + '</button>' : '') +
-              (pics.length > 1 ? '<button type="button" class="sd3-pnav p" aria-label="‹">‹</button><button type="button" class="sd3-pnav n" aria-label="›">›</button><span class="sd3-count">1 / ' + pics.length + '</span>' : '') + '</div>' +
-            (pics.length > 1 ? '<div class="sd3-thumbs">' + pics.map(function(p, i){ return '<button type="button" data-i="' + i + '"' + (i ? '' : ' class="on"') + '><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(s.name) + ' ' + (i + 1) + '"></button>'; }).join('') + '</div>' : '') +
-            '<p class="sd3-credit" id="sdCredit"' + (pics.length && pics[0].credit ? '' : ' hidden') + '>' + (pics.length ? creditHtml(pics[0]) : '') + '</p>' +
-            '<div class="sd3-body">' +
-              '<span class="sd3-chip">' + esc(Ld('sd.chip')) + '</span>' +
-              '<h1>' + esc(s.name) + '</h1>' +
-              (placeFull ? '<div class="sd3-place"><span class="ic">' + IC.pin + '</span>' + esc(placeFull) + '</div>' : '') +
-              storyHtml +
-              (socialHtml ? '<div class="sd3-social">' + socialHtml + '</div>' : '') +
-              '<div class="sd3-share"><button type="button" class="sd3-btn" id="sdShare">' + esc(Ld('sd.share')) + '</button></div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="sd3-side">' +
-            (facts ? '<div class="sd3-card sd3-facts">' + facts + '</div>' : '') +
-            locHtml +
-          '</div>' +
-        '</div>' +
-        diaryBlock + eventBlock +
-        '<a class="sd2-back" href="#sounds">← ' + esc(Ld('sd.back')) + '</a>' +
-        document.querySelector('.grow').outerHTML +
-      '</div>';
-    var cur = 0;
-    var showPic = function(i){
-      if(pics.length < 2) return;
-      cur = (i + pics.length) % pics.length;
-      var im = el.querySelector('.sd3-photo img'); if(im) im.setAttribute('src', pics[cur].src); var pb = el.querySelector('.sd3-photo'); if(pb) pb.style.setProperty('--sdbg', 'url(' + pics[cur].src + ')');
-      var cn = el.querySelector('.sd3-count'); if(cn) cn.textContent = (cur + 1) + ' / ' + pics.length;
-      el.querySelectorAll('.sd3-thumbs button').forEach(function(b, k){ b.classList.toggle('on', k === cur); });
-      var cr = document.getElementById('sdCredit'); if(cr){ cr.innerHTML = creditHtml(pics[cur]); cr.hidden = !pics[cur].credit; }
-    };
-    el.querySelectorAll('.sd3-thumbs button').forEach(function(b){ b.addEventListener('click', function(){ showPic(+b.dataset.i); }); });
-    var pp = el.querySelector('.sd3-photo .sd3-pnav.p'), pn = el.querySelector('.sd3-photo .sd3-pnav.n');
-    if(pp) pp.addEventListener('click', function(){ showPic(cur - 1); });
-    if(pn) pn.addEventListener('click', function(){ showPic(cur + 1); });
-    var swipe = function(node, go){ var x0 = null;
-      node.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive: true});
-      node.addEventListener('touchend', function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }); };
-    var ph = el.querySelector('.sd3-photo'); if(ph && pics.length > 1) swipe(ph, function(d){ showPic(cur + d); });
-    var zb = document.getElementById('sdZoom');
-    if(zb) zb.addEventListener('click', function(){
-      var lb = document.createElement('div'); lb.className = 'sd3-lightbox';
-      lb.innerHTML = '<img decoding="async" src="' + esc(pics[cur].src) + '" alt="' + esc(s.name) + '"><button type="button" aria-label="Chiudi">✕</button>' +
-        (pics.length > 1 ? '<button type="button" class="sd3-pnav p" aria-label="‹">‹</button><button type="button" class="sd3-pnav n" aria-label="›">›</button>' : '');
-      var close = function(){ lb.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); };
-      var go = function(d){ showPic(cur + d); lb.querySelector('img').setAttribute('src', pics[cur].src); };
-      var key = function(e){ if(e.key === 'Escape') close(); else if(pics.length > 1 && e.key === 'ArrowLeft') go(-1); else if(pics.length > 1 && e.key === 'ArrowRight') go(1); };
-      lb.addEventListener('click', function(e){ var b = e.target.closest('.sd3-pnav'); if(b){ e.stopPropagation(); go(b.classList.contains('p') ? -1 : 1); return; } close(); });
-      if(pics.length > 1) swipe(lb, go);
-      document.addEventListener('keydown', key);
-      document.body.appendChild(lb); document.body.style.overflow = 'hidden';
-    });
-    document.title = s.name + ' — Sound System Diaries';
-    var shareBtn = document.getElementById('sdShare');
-    if(shareBtn) shareBtn.addEventListener('click', function(){
-      var url = 'https://soundsystemdiaries.it/sound/' + s.id + '/';
-      if(navigator.share){ navigator.share({title: s.name + ' — Sound System Diaries', url: url}).catch(function(){}); return; }
-      try { navigator.clipboard.writeText(url); shareBtn.textContent = Ld('sd.copied'); } catch(e) {}
-    });
-    applyLanguage(currentLang);
-    setupTilt(el);
-    observeReveals(el);
-  }
-  function wireSoundCardLinks(){
-    document.querySelectorAll('.sound-card[data-sound-id]').forEach(function(card){
-      if(card.dataset.wired) return;
-      card.dataset.wired = '1';
-      if(card.tagName !== 'A'){ card.setAttribute('role', 'link'); card.setAttribute('tabindex', '0'); }
-      card.addEventListener('click', function(e){ e.preventDefault(); location.hash = '#sound/' + card.dataset.soundId; });
-      card.addEventListener('keydown', function(e){
-        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); location.hash = '#sound/' + card.dataset.soundId; }
-      });
-    });
-  }
-
   // ===================== EVENTS — month grouping, filters, submit modal =====================
   function monthLabel(k){
     var M = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
@@ -2773,7 +2348,17 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
 
   (function(){
     var tg = document.getElementById('eventsArchiveToggle'), gr = document.getElementById('eventsArchiveGrid');
-    if(tg && gr) tg.addEventListener('click', function(){ gr.classList.toggle('is-hidden'); tg.classList.toggle('open'); if(!gr.classList.contains('is-hidden')){ observeReveals(gr); setupTilt(gr); gr.querySelectorAll('.reveal').forEach(function(e){ e.classList.add('in','visible','is-visible'); }); } });
+    if(!tg || !gr) return;
+    var presi = false;
+    function mostra(){ gr.querySelectorAll('.reveal').forEach(function(e){ e.classList.add('is-visible'); }); setupTilt(gr); }
+    tg.addEventListener('click', function(){
+      gr.classList.toggle('is-hidden'); tg.classList.toggle('open');
+      if(gr.classList.contains('is-hidden')) return;
+      mostra();
+      if(presi) return; presi = true;
+      fetch('/eventi-passati.html').then(function(r){ if(!r.ok) throw 0; return r.text(); })
+        .then(function(h){ gr.insertAdjacentHTML('beforeend', h); mostra(); }).catch(function(){ presi = false; });
+    });
   })();
 
   // ===== submission page =====
@@ -2836,16 +2421,10 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
     });
     var again = document.getElementById('sfAgain');
     if(again) again.addEventListener('click', function(){ sfShowTab(location.hash.indexOf('event') > -1 ? 'event' : 'sound'); });
-    // re-render an open sound page when the language changes (English stories)
-    document.querySelectorAll('[data-lang-switch] button').forEach(function(b){
-      b.addEventListener('click', function(){ if(pageFromHash() === 'sound') renderSoundDetail((location.hash.split('/')[1] || '').trim()); });
-    });
   })();
   Object.assign(I18N.it, {"f.eyebrow":"Fai crescere il diario","f.title":"Aggiungi il tuo sound","f.lead":"Sound System Diaries è il diario dei sound system italiani e lo costruiamo insieme. Mandaci il tuo sound o il tuo evento: controlliamo tutto e lo pubblichiamo sul sito.","f.title.event":"Aggiungi il tuo evento","f.tab.sound":"Il tuo sound","f.tab.event":"Il tuo evento","f.choose":"Scegli…","f.other":"Altro","f.s.sec1":"Il sound e le foto","f.s.name":"Nome del sound","f.s.name.ph":"es. Dubass Sound System","f.city":"Città","f.region":"Regione","f.s.founded":"Anno di fondazione","f.s.founded.ph":"es. 2003","f.s.crew":"Crew","f.s.crew.ph":"nomi o soprannomi","f.s.setup":"L’impianto","f.s.setup.ph":"es. 4 bassi, autocostruito, vinile","f.s.music":"Musica","f.s.music.ph":"es. roots, dub, steppers","f.s.sec2":"La vostra storia","f.s.story":"Raccontaci il sound","f.s.story.ph":"Come e quando siete nati, da dove viene il nome, che musica suonate, il vostro messaggio, le serate e i momenti più importanti…","f.s.story.hint":"In italiano. Bastano 5-10 righe. La pubblichiamo nella vostra scheda così come la scrivete, al massimo sistemiamo qualche refuso.","f.s.story_en":"La storia in inglese (facoltativo)","f.s.story_en.hint":"Se non ce l’avete, la traduciamo noi per la versione inglese del sito.","f.s.sec3":"Le foto","f.s.photo1":"Foto del sound","f.s.photo1.btn":"Carica la foto del sound","f.s.photo2":"Foto della crew","f.s.photo2.btn":"Carica la foto della crew","f.tap":"Tocca per scegliere un’immagine","f.credit":"Foto di","f.credit.ph":"nome del fotografo, se c’è","f.photo.hint":"Meglio foto orizzontali, nitide e con il sound intero. Le ridimensioniamo noi.","f.s.sec4":"Dove trovarvi e contatto","f.ig":"Instagram","f.ig.ph":"@vostrosound","f.fb":"Facebook","f.fb.ph":"link alla pagina","f.link":"Altro link","f.link.ph":"sito, Bandcamp, YouTube…","f.sec.contact":"Il referente","f.cname":"Nome e cognome","f.cmail":"Email","f.cphone":"Telefono (facoltativo)","f.cphone.hint":"Lo usiamo solo se dobbiamo chiedervi qualcosa. Non viene pubblicato.","f.c.photos":"Ho i diritti sulle foto (o il permesso del fotografo) e autorizzo Sound System Diaries a pubblicarle sul sito e sui social, insieme ai testi.","f.c.flyer":"Autorizzo Sound System Diaries a pubblicare il flyer e le informazioni dell’evento sul sito e sui social.","f.c.privacy":"Ho letto l’informativa privacy e acconsento al trattamento dei dati per gestire la richiesta.","f.s.send":"Invia il tuo sound","f.e.send":"Invia il tuo evento","f.e.sec1":"L’evento","f.e.flyer":"Flyer","f.e.flyer.btn":"Carica il flyer","f.e.flyer.hint":"Il flyer ufficiale della serata, con data, luogo e line-up. Da lì prendiamo tutte le informazioni e lo pubblichiamo nella pagina eventi.","f.e.name":"Nome della serata","f.e.name.ph":"es. Backabush meets Echotronix","f.e.date":"Data","f.e.time":"Orario di inizio","f.e.venue":"Locale / spazio","f.e.venue.ph":"es. Sottotetto Soundclub","f.e.address":"Indirizzo","f.e.address.ph":"via e numero civico","f.e.lineup":"Sound e artisti","f.e.lineup.ph":"es. Dubass, Sista Maria…","f.e.entry":"Ingresso","f.e.entry.ph":"es. 10€ con tessera, gratuito…","f.e.link.ph":"evento Facebook, biglietti…","f.e.desc":"Altre informazioni","f.sending":"Invio in corso…","f.err":"Qualcosa è andato storto. Riprova o scrivici a soundsystemdiaries@gmail.com","f.err.big":"Le foto sono troppo pesanti: prova con immagini più piccole.","f.thanks.t":"Ricevuto, grazie!","f.thanks.p":"Controlliamo tutto e lo pubblichiamo appena possibile. Big up!","f.thanks.back":"Vai al diario","f.thanks.again":"Invia un altro","f.privacy.link":"Informativa privacy","grow.event":"Aggiungi il tuo evento","contact.page.ctaSound":"Aggiungi il tuo sound","contact.page.ctaSession":"Aggiungi il tuo evento","page.title.submit":"Aggiungi il tuo sound — Sound System Diaries",});
-  Object.assign(I18N.en, {"f.eyebrow":"Grow the diary","f.title":"Add your sound","f.lead":"Sound System Diaries is the diary of Italian sound systems and we build it together. Send us your sound or your event: we check everything and publish it on the site.","f.title.event":"Add your event","f.tab.sound":"Your sound","f.tab.event":"Your event","f.choose":"Choose…","f.other":"Other","f.s.sec1":"The sound and photos","f.s.name":"Sound name","f.s.name.ph":"e.g. Dubass Sound System","f.city":"City","f.region":"Region","f.s.founded":"Year founded","f.s.founded.ph":"e.g. 2003","f.s.crew":"Crew","f.s.crew.ph":"names or nicknames","f.s.setup":"The system","f.s.setup.ph":"e.g. 4 scoops, self-built, vinyl","f.s.music":"Music","f.s.music.ph":"e.g. roots, dub, steppers","f.s.sec2":"Your story","f.s.story":"Tell us about the sound","f.s.story.ph":"How and when you started, where the name comes from, what you play, your message, your nights and key moments…","f.s.story.hint":"In Italian. 5-10 lines are enough. We publish it on your page as you write it, at most fixing a few typos.","f.s.story_en":"Story in Italian (optional)","f.s.story_en.hint":"If you don’t have it, we translate it for the Italian version of the site.","f.s.sec3":"Photos","f.s.photo1":"Sound photo","f.s.photo1.btn":"Upload the sound photo","f.s.photo2":"Crew photo","f.s.photo2.btn":"Upload the crew photo","f.tap":"Tap to choose an image","f.credit":"Photo by","f.credit.ph":"photographer’s name, if any","f.photo.hint":"Sharp landscape photos with the whole system work best. We resize them for you.","f.s.sec4":"Where to find you and contact","f.ig":"Instagram","f.ig.ph":"@yoursound","f.fb":"Facebook","f.fb.ph":"link to your page","f.link":"Other link","f.link.ph":"website, Bandcamp, YouTube…","f.sec.contact":"Contact person","f.cname":"Full name","f.cmail":"Email","f.cphone":"Phone (optional)","f.cphone.hint":"Only used if we need to ask you something. Never published.","f.c.photos":"I own the rights to the photos (or have the photographer’s permission) and allow Sound System Diaries to publish them on the site and on social media, together with the texts.","f.c.flyer":"I allow Sound System Diaries to publish the flyer and the event details on the site and on social media.","f.c.privacy":"I have read the privacy notice and agree to my data being used to handle this request.","f.s.send":"Send your sound","f.e.send":"Send your event","f.e.sec1":"The event","f.e.flyer":"Flyer","f.e.flyer.btn":"Upload the flyer","f.e.flyer.hint":"The official flyer of the night, with date, venue and line-up. We take all the details from it and publish it on the events page.","f.e.name":"Event name","f.e.name.ph":"e.g. Backabush meets Echotronix","f.e.date":"Date","f.e.time":"Start time","f.e.venue":"Venue","f.e.venue.ph":"e.g. Sottotetto Soundclub","f.e.address":"Address","f.e.address.ph":"street and number","f.e.lineup":"Sounds and artists","f.e.lineup.ph":"e.g. Dubass, Sista Maria…","f.e.entry":"Entry","f.e.entry.ph":"e.g. €10 with membership, free…","f.e.link.ph":"Facebook event, tickets…","f.e.desc":"More info","f.sending":"Sending…","f.err":"Something went wrong. Try again or write to soundsystemdiaries@gmail.com","f.err.big":"The photos are too large: try smaller images.","f.thanks.t":"Received, thank you!","f.thanks.p":"We check everything and publish it as soon as possible. Big up!","f.thanks.back":"Go to the diary","f.thanks.again":"Send another","f.privacy.link":"Privacy notice","grow.event":"Add your event","contact.page.ctaSound":"Add your sound","contact.page.ctaSession":"Add your event","page.title.submit":"Add your sound — Sound System Diaries",});
 
   Object.assign(I18N.it, {"ns.tag":"Aggiunto di recente","ns.since":"dal","ns.eyebrow":"Il diario cresce","ns.title":"Aggiunti di recente","ns.all":"Scopri tutti",});
-  Object.assign(I18N.en, {"ns.tag":"Recently added","ns.since":"since","ns.eyebrow":"The diary grows","ns.title":"Recently added","ns.all":"Discover all",});
   /*@EVENT_I18N*/
   // ===== events v3 + new sounds carousel =====
   (function(){
@@ -2854,11 +2433,11 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
     var hc = Array.prototype.slice.call(document.querySelectorAll('#homeEvents .evc'));
     var shown = 0; hc.forEach(function(c){ var hide = past(c) || shown >= 4; c.style.display = hide ? 'none' : ''; if(!hide) shown++; });
     var ag = document.getElementById('eventsArchiveGrid');
-    document.querySelectorAll('#eventsPageGrid .evc').forEach(function(c){ if(past(c) && ag){ c.removeAttribute('data-event-card'); c.setAttribute('data-past-event',''); ag.appendChild(c); } });
+    document.querySelectorAll('#eventsPageGrid .evc').forEach(function(c){ if(past(c) && ag){ c.removeAttribute('data-event-card'); c.setAttribute('data-past-event',''); ag.insertBefore(c, ag.firstChild); } });
     document.addEventListener('click', function(e){
       var b = e.target.closest && e.target.closest('[data-flyer]'); if(!b) return;
       var lb = document.createElement('div'); lb.className = 'sd3-lightbox';
-      lb.innerHTML = '<img loading="lazy" decoding="async" src="' + (b.querySelector('img').getAttribute('src') || b.querySelector('img').getAttribute('data-src')) + '" alt=""><button type="button" aria-label="Chiudi">✕</button>';
+      lb.innerHTML = '<img loading="lazy" decoding="async" src="' + (b.getAttribute('data-full') || b.querySelector('img').getAttribute('src') || b.querySelector('img').getAttribute('data-src')) + '" alt=""><button type="button" aria-label="Chiudi">✕</button>';
       lb.addEventListener('click', function(){ lb.remove(); document.body.style.overflow = ''; });
       document.body.appendChild(lb); document.body.style.overflow = 'hidden';
     });
@@ -2898,7 +2477,7 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
         if(s.founded) meta.push((I18N[currentLang]||I18N.it)['sounds.map.since'] + ' ' + s.founded);
         var pl = [s.city, s.region].filter(Boolean).join(', ');
         if(pl) meta.push(pl);
-        return '<a class="latest-card" href="#sound/' + esc(s.id) + '">' +
+        return '<a class="latest-card" href="/sound/' + esc(s.id) + '/">' +
           '<div class="lc-img">' + (src ? '<img loading="lazy" decoding="async" src="' + src + '" alt="' + esc(s.name) + '">' : '') + '</div>' +
           '<div class="lc-body"><h4>' + esc(s.name) + '</h4><div class="lc-meta">' + meta.map(esc).join('<br>') + '</div></div></a>';
       }).join('');
@@ -2997,13 +2576,25 @@ var HIDDEN_SOUNDS = __HIDDEN_SOUNDS__;
       if(regSel) regSel.addEventListener('change', applySoundFilter);
     }
   })();
-  wireSoundCardLinks();
-  if(typeof L !== 'undefined') initMaps(); else document.addEventListener('DOMContentLoaded', initMaps);
+  (function(){
+    var partita = false, V = '/vendor/leaflet/';
+    function js(f, poi){ var x = document.createElement('script'); x.src = V + f; x.onload = poi; x.onerror = function(){ partita = false; }; document.head.appendChild(x); }
+    function parti(){
+      if(partita) return; partita = true;
+      ['leaflet.css','MarkerCluster.css','leaflet-gesture-handling.min.css'].forEach(function(f){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = V + f; document.head.appendChild(l); });
+      js('leaflet.js', function(){ js('leaflet.markercluster.js', function(){ js('leaflet-gesture-handling.min.js', initMaps); }); });
+    }
+    var els = ['homeMapPins','mapPins'].map(function(i){ return document.getElementById(i); }).filter(Boolean);
+    if(!('IntersectionObserver' in window)){ parti(); return; }
+    var o = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) parti(); }); }, {rootMargin:'500px 0px'});
+    els.forEach(function(e){ o.observe(e); });
+  })();
   // ogni pezzo parte da solo: se uno sbaglia, gli altri e il router funzionano lo stesso
-  [renderEventsMonthView, renderEventsWeekView, setupEventsViewToggle, setupEventSubmitModal,
+  [setupEventsViewToggle, setupEventSubmitModal,
    populateDiariesFilterOptions, wireDiariesFilters, populateEventsFilterOptions, wireEventsFilters,
    wirePeopleFilter, function(){ applyLanguage(currentLang); }].forEach(function(f){ try { f(); } catch(e){} });
   route();
+  window.SSD_OK = true;
 </script>
 
 </body>
