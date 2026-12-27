@@ -32,6 +32,9 @@ Poi rigenerare l'anteprima social con `guida/strumenti/og_gen5.js` (lista in `og
 ### Aggiungere una storia
 Solo con il testo mandato dal sound. Correggere solo refusi/punteggiatura, tradurre in `story_en`, aggiungere il sound in `home.json` → `recent` rispettando l'ordine per anno.
 
+### Radio e realtà che non sono sound
+Campo `tipo` (es. "Web Radio") e `sito` in `sounds.json`: etichetta diversa sulla scheda, sulla card e sulla mappa, "In onda dal" e pulsante "Ascolta la radio". Prima: Rasta Nation Radio (testo e logo dalla loro area stampa, che ne permette l'uso).
+
 ### Pubblicare
 Ramo dedicato → build e controllo locale (`python3 -m http.server -d dist`) → al "pubblica": merge fast-forward su `main`, push, verifica con curl che il sito online abbia la modifica.
 

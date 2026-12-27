@@ -20,7 +20,7 @@ def punto(lat, lon):
 def scheda(x, eventi, diari, foto, grow):
     """x: il sound · eventi/diari: dove compare · foto(path, larghezza): indirizzo della versione leggera"""
     fatti = ''.join(f'<div class="sd3-fact"><span class="ic">{i}</span><div><div class="k">{k}</div><div class="v">{esc(v)}</div></div></div>'
-                    for i, k, v in ((CAL, 'Fondato nel', x.get('founded')), (CITTA, 'Città', x['city']), (REG, 'Regione', x['region'])) if v)
+                    for i, k, v in ((CAL, 'In onda dal' if x.get('tipo') else 'Fondato nel', x.get('founded')), (CITTA, 'Città', x['city']), (REG, 'Regione', x['region'])) if v)
     if x['story_it']:
         def par(p):
             c = ' class="q"' if p[0] in '«“' else (' class="by"' if re.match(r'(Testo di|Text by) ', p) else '')
@@ -38,7 +38,7 @@ def scheda(x, eventi, diari, foto, grow):
         dove = (f'<div class="sd3-card sd3-loc"><h3><span class="ic">{PIN}</span>Dove</h3><div class="sd3-map"><svg viewBox="0 0 600 706.9">{ITALIA}{segno}</svg></div>'
                 f'<div class="sd3-locname">{esc(x["city"] or x["region"])}{coda}</div></div>')
     luogo = ', '.join(v for v in (x['city'], x['region'], 'Italia' if x['region'] else '') if v) or 'Italia'
-    social = ''.join(f'<a class="sd3-btn" href="{esc(x[k])}" target="_blank" rel="noreferrer">{n}</a>'
+    social = (f'<a class="sd3-btn gold" href="{esc(x["sito"])}" target="_blank" rel="noreferrer">Ascolta la radio</a>' if x.get('sito') else '') + ''.join(f'<a class="sd3-btn" href="{esc(x[k])}" target="_blank" rel="noreferrer">{n}</a>'
                      for k, n in (('instagram', 'Instagram'), ('facebook', 'Facebook'), ('bandcamp', 'Bandcamp'), ('mixcloud', 'Mixcloud')) if x.get(k))
     pics = []
     if x.get('photo'):
@@ -68,7 +68,7 @@ def scheda(x, eventi, diari, foto, grow):
           if k in map(chiave, re.split(r'[·,]', e.get('lineup') or ''))]
     return ('<div class="sd2 sd3"><div class="sd3-grid"><div class="sd3-card sd3-main">' + quadro + mini
             + f'<p class="sd3-credit" id="sdCredit"{"" if pics and pics[0][1] else " hidden"}>{credito(pics[0][1], pics[0][2]) if pics else ""}</p>'
-            + f'<div class="sd3-body"><span class="sd3-chip">Sound System</span><h1>{esc(x["name"])}</h1>'
+            + f'<div class="sd3-body"><span class="sd3-chip">{esc(x.get("tipo") or "Sound System")}</span><h1>{esc(x["name"])}</h1>'
             + (f'<div class="sd3-place"><span class="ic">{PIN}</span>{esc(luogo)}</div>' if luogo else '')
             + storia + (f'<div class="sd3-social">{social}</div>' if social else '')
             + f'<div class="sd3-share"><button type="button" class="sd3-btn" id="sdShare" data-nome="{esc(x["name"])}" data-url="https://soundsystemdiaries.it/sound/{x["id"]}/">Condividi</button></div></div></div>'

@@ -126,7 +126,7 @@ map_data = []
 for x in sounds:
     m = {'id': x['id'], 'name': x['name'], 'city': x['city'], 'region': x['region'],
          'founded': int(x['founded']) if str(x.get('founded') or '').isdigit() else None, 'lat': x['lat'], 'lon': x['lon'],
-         **{k: x.get(k) for k in ('instagram', 'facebook', 'bandcamp', 'mixcloud')}, 'hasPhoto': bool(x.get('photo'))}
+         **{k: x.get(k) for k in ('tipo', 'instagram', 'facebook', 'bandcamp', 'mixcloud')}, 'hasPhoto': bool(x.get('photo'))}
     map_data.append({k: v for k, v in m.items() if v not in (None, '', False)})
 
 D = ['', ' d1', ' d2', ' d3', ' d4', ' d5']
@@ -139,7 +139,7 @@ for i, x in enumerate(sounds):
           {pic}
           <div class="grad"></div><div class="tint"></div>
           <div class="sound-info">
-            <p class="place">{esc(x['place'] or 'Italia')}</p>
+            <p class="place">{esc((x['tipo'] + ' · ' if x.get('tipo') else '') + (x['place'] or 'Italia'))}</p>
             <h3>{esc(x['name'].upper())}</h3>
           </div>
         </a>

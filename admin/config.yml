@@ -88,6 +88,8 @@ collections:
                 name: "region"
                 widget: "select"
                 options: ["Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna", "Friuli-Venezia Giulia", "Lazio", "Liguria", "Lombardia", "Marche", "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana", "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto", "San Marino"]
+              - {label: "Tipo (solo se non è un sound system)", name: "tipo", widget: "string", required: false, hint: "Es. Web Radio. Per i sound lascia vuoto."}
+              - {label: "Sito web della radio", name: "sito", widget: "string", required: false, hint: "Solo per le radio: diventa il pulsante «Ascolta la radio»."}
               - {label: "Anno di fondazione", name: "founded", widget: "number", value_type: "int", required: false}
               - {label: "La storia (italiano)", name: "story", widget: "text", required: false, hint: "Lascia una riga vuota tra un paragrafo e l'altro. Le frasi tra «virgolette» vengono messe in evidenza come citazioni. Per firmare un testo scrivi in fondo: Testo di Nome Cognome."}
               - {label: "La storia (inglese)", name: "story_en", widget: "text", required: false, hint: "Stessa storia in inglese, sempre con una riga vuota tra i paragrafi. Per firmare: Text by Nome Cognome."}

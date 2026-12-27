@@ -2422,6 +2422,22 @@
       "facebook": "",
       "lat": 40.0745,
       "lon": 18.0985
+    },
+    {
+      "id": "rasta-nation-radio",
+      "name": "Rasta Nation Radio",
+      "tipo": "Web Radio",
+      "photo": "/img/0238b7940052.webp",
+      "city": "Terracina",
+      "region": "Lazio",
+      "founded": 2026,
+      "story": "Rasta Nation Radio ha acceso il segnale il 6 novembre 2026 a Terracina, in provincia di Latina. Da quel giorno non si è più spenta.\n\nÈ una radio, e prima ancora è una community: una casa aperta a chiunque viva questa musica. Reggae, roots, ska, dub, dancehall e afrobeat, giorno e notte, senza confini e senza padroni. Solo bassi, radici e good vibes.\n\nSiamo indipendenti e no profit. Chi ascolta è fratello, chi ascolta è sorella. Give thanks.\n\nQuesta è la casa degli artisti e dei DJ indipendenti, emergenti e affermati, da ogni parte del mondo. Mandate un brano o un mix: lo ascoltiamo, e se ha la vibe giusta va in onda. Gratis.\n\nIl reggae è nato in Giamaica come voce di chi non ne aveva, e la cultura rasta gli ha dato l'anima. Noi la portiamo in onda con rispetto: la musica, le storie, le parole dei maestri. Pace, amore, unità. Jah bless.\n\nOne Love, One Nation, One Sound.",
+      "story_en": "",
+      "instagram": "https://www.instagram.com/rastanationradio.it/",
+      "facebook": "https://www.facebook.com/rastanationradioit",
+      "sito": "https://www.rastanationradio.it/",
+      "lat": 41.2917,
+      "lon": 13.2486
     }
   ]
 }
