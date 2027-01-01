@@ -84,11 +84,10 @@ for x in sounds:
     x['place'] = ', '.join(v for v in (x['city'], x['region']) if v)
     x['story_it'] = paras(x.get('story'))
     x['story_en_l'] = paras(x.get('story_en'))
-# photo-first: sounds with a photo come before the ones still waiting for one (stable, keeps data order)
-sounds.sort(key=lambda x: 0 if x.get('photo') else 1)
-# per ora i sound senza foto sono nascosti dal sito (restano in data/sounds.json e nel pannello):
-# per mostrarli di nuovo basta mettere HIDE_NO_PHOTO = False
-HIDE_NO_PHOTO = True
+# ordine scelto da Shaka: prima i sound con la storia, poi quelli con la foto, poi gli altri (stabile, tiene l'ordine dei dati)
+sounds.sort(key=lambda x: (0 if x['story_it'] else 1, 0 if x.get('photo') else 1))
+# tutti i sound sono visibili, anche senza foto; per nascondere quelli senza foto mettere HIDE_NO_PHOTO = True
+HIDE_NO_PHOTO = False
 # unica eccezione: sound visibili anche senza foto (scelta di Shaka)
 SHOW_WITHOUT_PHOTO = {'freedom'}
 visible = lambda x: x.get('photo') or x['id'] in SHOW_WITHOUT_PHOTO
